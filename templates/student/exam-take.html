@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ exam.title }} - Examination Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #003366;
+            --primary-dark: #002244;
+            --accent-gold: #F5A623;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --bg-dark: #003366;
+            --bg-card: #ffffff;
+            --text-primary: #202124;
+            --text-secondary: #5f6368;
+            --border: #dadce0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #f5f5f5;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Exam Header */
+        .exam-header {
+            background: linear-gradient(135deg, var(--bg-dark), #002244);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .exam-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .exam-logo img {
+            height: 40px;
+        }
+
+        .exam-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .exam-subtitle {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .header-center {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .timer-icon {
+            font-size: 1.2rem;
+        }
+
+        .timer {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            min-width: 100px;
+        }
+
+        .timer.warning {
+            color: var(--warning);
+            animation: blink 1s infinite;
+        }
+
+        .timer.danger {
+            color: var(--danger);
+            animation: blink 0.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .fullscreen-btn {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .fullscreen-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Main Container */
+        .exam-container {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            height: calc(100vh - 60px);
+            margin-top: 60px;
+        }
+
+        /* Question Panel */
+        .question-panel {
+            padding: 1.5rem;
+            overflow-y: auto;
+            background: #f5f5f5;
+        }
+
+        .question-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        .question-card.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .question-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .question-number {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .q-num {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .q-info {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .question-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-flag {
+            background: none;
+            border: 2px solid var(--warning);
+            color: var(--warning);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .btn-flag:hover, .btn-flag.flagged {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-clear {
+            background: none;
+            border: 2px solid var(--danger);
+            color: var(--danger);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .btn-clear:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .option:hover {
+            border-color: var(--primary);
+            background: #f0f7ff;
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: #e8f0fe;
+        }
+
+        .option input[type="radio"] {
+            display: none;
+        }
+
+        .option-marker {
+            width: 36px;
+            height: 36px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 1rem;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .option.selected .option-marker {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .option-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            padding-top: 0.25rem;
+        }
+
+        /* Navigation */
+        .question-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .nav-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-btn.prev {
+            background: #e0e0e0;
+            color: var(--text-primary);
+        }
+
+        .nav-btn.next {
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .nav-btn.submit {
+            background: var(--success);
+        }
+
+        /* Right Panel */
+        .right-panel {
+            background: white;
+            border-left: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-section {
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .panel-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        /* Question Palette */
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+        }
+
+        .palette-item {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .palette-item:hover {
+            transform: scale(1.1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .palette-item.current {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .palette-item.answered {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .palette-item.flagged {
+            background: var(--warning);
+            color: white;
+            border-color: var(--warning);
+        }
+
+        .palette-item.answered.flagged {
+            background: linear-gradient(135deg, var(--success) 50%, var(--warning) 50%);
+        }
+
+        /* Legend */
+        .legend {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .legend-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            border: 2px solid var(--border);
+        }
+
+        .legend-box.answered { background: var(--success); border-color: var(--success); }
+        .legend-box.flagged { background: var(--warning); border-color: var(--warning); }
+        .legend-box.current { background: var(--primary); border-color: var(--primary); }
+        .legend-box.not-answered { background: white; }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0.75rem;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* Submit Button */
+        .submit-section {
+            padding: 1.25rem;
+            margin-top: auto;
+        }
+
+        .btn-submit-exam {
+            width: 100%;
+            padding: 1rem;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-submit-exam:hover {
+            background: #2d8e47;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(52,168,83,0.3);
+        }
+
+        /* Modals */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-subtitle {
+            color: var(--text-secondary);
+        }
+
+        .instructions-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .instructions-list li {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: #f5f5f5;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .instructions-list li span {
+            font-size: 1.25rem;
+        }
+
+        .exam-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #e8f0fe;
+            border-radius: 12px;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .btn-start-exam {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-start-exam:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Warning Modal */
+        .warning-modal .modal-content {
+            border: 3px solid var(--danger);
+        }
+
+        .warning-count {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--danger);
+        }
+
+        /* Submit Confirmation */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-item {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .summary-item.answered {
+            background: #e6f4ea;
+            color: var(--success);
+        }
+
+        .summary-item.unanswered {
+            background: #fce8e6;
+            color: var(--danger);
+        }
+
+        .summary-item.flagged {
+            background: #fef7e0;
+            color: #f9a825;
+        }
+
+        .summary-value {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .summary-label {
+            font-size: 0.85rem;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-modal {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-modal.secondary {
+            background: #e0e0e0;
+            color: var(--text-primary);
+        }
+
+        .btn-modal.primary {
+            background: var(--success);
+            color: white;
+        }
+
+        /* Violation Counter */
+        .violation-banner {
+            display: none;
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            background: var(--danger);
+            color: white;
+            padding: 0.5rem;
+            text-align: center;
+            font-weight: 600;
+            z-index: 999;
+        }
+
+        .violation-banner.active {
+            display: block;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 968px) {
+            .exam-container {
+                grid-template-columns: 1fr;
+            }
+
+            .right-panel {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: auto;
+                max-height: 50vh;
+                transform: translateY(calc(100% - 60px));
+                transition: transform 0.3s ease;
+                border-top: 1px solid var(--border);
+                border-left: none;
+                z-index: 100;
+            }
+
+            .right-panel.expanded {
+                transform: translateY(0);
+            }
+
+            .panel-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0.75rem;
+                background: var(--primary);
+                color: white;
+                cursor: pointer;
+            }
+
+            .question-panel {
+                padding-bottom: 80px;
+            }
+
+            .exam-header {
+                padding: 0.5rem 1rem;
+            }
+
+            .exam-title {
+                font-size: 0.9rem;
+            }
+
+            .header-center {
+                gap: 1rem;
+            }
+
+            .timer {
+                font-size: 1.2rem;
+            }
+
+            .user-info span {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Instructions Modal -->
+    <div class="modal-overlay active" id="instructionsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon">📋</div>
+                <h2 class="modal-title">Examination Instructions</h2>
+                <p class="modal-subtitle">Please read carefully before starting</p>
+            </div>
+
+            <div class="exam-info-grid">
+                <div class="info-item">
+                    <div class="info-value">{{ exam.questions|length }}</div>
+                    <div class="info-label">Total Questions</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-value">{{ exam.duration_minutes }} min</div>
+                    <div class="info-label">Duration</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-value">+{{ exam.marks_per_question }}</div>
+                    <div class="info-label">Per Correct</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-value">{% if exam.negative_marks > 0 %}-{{ exam.negative_marks }}{% else %}0{% endif %}</div>
+                    <div class="info-label">Per Wrong</div>
+                </div>
+            </div>
+
+            <ul class="instructions-list">
+                <li><span>🖥️</span> Exam will run in full-screen mode for security</li>
+                <li><span>⚠️</span> Switching tabs or windows will be recorded as a violation</li>
+                <li><span>🚫</span> Right-click and copy-paste are disabled</li>
+                <li><span>⏰</span> Exam will auto-submit when time runs out</li>
+                <li><span>🚩</span> You can flag questions for review later</li>
+                <li><span>✅</span> Click "Submit Exam" when you're done</li>
+            </ul>
+
+            <button class="btn-start-exam" onclick="startExam()">
+                🚀 Start Examination
+            </button>
+        </div>
+    </div>
+
+    <!-- Warning Modal -->
+    <div class="modal-overlay warning-modal" id="warningModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon">⚠️</div>
+                <h2 class="modal-title">Security Warning!</h2>
+                <p class="modal-subtitle">Suspicious activity detected</p>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <p>You attempted to leave the exam window.</p>
+                <p style="margin-top: 1rem;">Warnings: <span class="warning-count" id="warningCount">1</span> / 3</p>
+                <p style="color: var(--danger); margin-top: 1rem; font-weight: 600;">
+                    3 warnings will result in automatic submission!
+                </p>
+            </div>
+
+            <button class="btn-start-exam" onclick="dismissWarning()">
+                I Understand - Continue Exam
+            </button>
+        </div>
+    </div>
+
+    <!-- Submit Confirmation Modal -->
+    <div class="modal-overlay" id="submitModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon">📝</div>
+                <h2 class="modal-title">Submit Examination?</h2>
+                <p class="modal-subtitle">Please review your answers before submitting</p>
+            </div>
+
+            <div class="summary-grid">
+                <div class="summary-item answered">
+                    <div class="summary-value" id="answeredCount">0</div>
+                    <div class="summary-label">Answered</div>
+                </div>
+                <div class="summary-item unanswered">
+                    <div class="summary-value" id="unansweredCount">0</div>
+                    <div class="summary-label">Unanswered</div>
+                </div>
+                <div class="summary-item flagged">
+                    <div class="summary-value" id="flaggedCount">0</div>
+                    <div class="summary-label">Flagged</div>
+                </div>
+            </div>
+
+            <div class="modal-buttons">
+                <button class="btn-modal secondary" onclick="closeSubmitModal()">
+                    ← Review Answers
+                </button>
+                <button class="btn-modal primary" onclick="submitExam()">
+                    ✓ Submit Exam
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Violation Banner -->
+    <div class="violation-banner" id="violationBanner">
+        ⚠️ Warning: <span id="violationCount">0</span>/3 violations recorded
+    </div>
+
+    <!-- Exam Header -->
+    <div class="exam-header">
+        <div class="exam-logo">
+            <div>
+                <div class="exam-title">{{ exam.title }}</div>
+                <div class="exam-subtitle">{{ exam.category }} Examination</div>
+            </div>
+        </div>
+
+        <div class="header-center">
+            <div class="timer-container">
+                <span class="timer-icon">⏱️</span>
+                <span class="timer" id="timer">{{ exam.duration_minutes }}:00</span>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="user-info">
+                <div class="user-avatar">{{ user.name[0].upper() }}</div>
+                <span>{{ user.name }}</span>
+            </div>
+            <button class="fullscreen-btn" onclick="toggleFullScreen()">
+                ⛶ Fullscreen
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="exam-container">
+        <!-- Question Panel -->
+        <div class="question-panel">
+            <form id="examForm">
+                {% for question in exam.questions %}
+                <div class="question-card {% if loop.first %}active{% endif %}" data-question="{{ loop.index }}" data-question-id="{{ question.id }}">
+                    <div class="question-meta">
+                        <div class="question-number">
+                            <div class="q-num">{{ loop.index }}</div>
+                            <div class="q-info">
+                                <div>Question {{ loop.index }} of {{ exam.questions|length }}</div>
+                                <div style="font-size: 0.8rem; color: var(--text-secondary);">Marks: {{ exam.marks_per_question }}</div>
+                            </div>
+                        </div>
+                        <div class="question-actions">
+                            <button type="button" class="btn-flag" onclick="toggleFlag({{ loop.index }})">
+                                🚩 Flag
+                            </button>
+                            <button type="button" class="btn-clear" onclick="clearResponse({{ loop.index }}, {{ question.id }})">
+                                ✕ Clear
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="question-text">{{ question.question_text }}</div>
+
+                    <div class="options-container">
+                        {% if question.option_a %}
+                        <label class="option" onclick="selectOption(this, {{ loop.index }})">
+                            <input type="radio" name="question_{{ question.id }}" value="A">
+                            <div class="option-marker">A</div>
+                            <div class="option-text">{{ question.option_a }}</div>
+                        </label>
+                        {% endif %}
+
+                        {% if question.option_b %}
+                        <label class="option" onclick="selectOption(this, {{ loop.index }})">
+                            <input type="radio" name="question_{{ question.id }}" value="B">
+                            <div class="option-marker">B</div>
+                            <div class="option-text">{{ question.option_b }}</div>
+                        </label>
+                        {% endif %}
+
+                        {% if question.option_c %}
+                        <label class="option" onclick="selectOption(this, {{ loop.index }})">
+                            <input type="radio" name="question_{{ question.id }}" value="C">
+                            <div class="option-marker">C</div>
+                            <div class="option-text">{{ question.option_c }}</div>
+                        </label>
+                        {% endif %}
+
+                        {% if question.option_d %}
+                        <label class="option" onclick="selectOption(this, {{ loop.index }})">
+                            <input type="radio" name="question_{{ question.id }}" value="D">
+                            <div class="option-marker">D</div>
+                            <div class="option-text">{{ question.option_d }}</div>
+                        </label>
+                        {% endif %}
+                    </div>
+
+                    <div class="question-nav">
+                        <button type="button" class="nav-btn prev" onclick="goToQuestion({{ loop.index - 1 }})" {% if loop.first %}disabled{% endif %}>
+                            ← Previous
+                        </button>
+                        {% if loop.last %}
+                        <button type="button" class="nav-btn next submit" onclick="showSubmitModal()">
+                            Submit Exam →
+                        </button>
+                        {% else %}
+                        <button type="button" class="nav-btn next" onclick="goToQuestion({{ loop.index + 1 }})">
+                            Next →
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </form>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="right-panel" id="rightPanel">
+            <div class="panel-toggle" onclick="togglePanel()">
+                <span>▲ Question Palette</span>
+            </div>
+
+            <div class="panel-section">
+                <div class="panel-title">Question Palette</div>
+                <div class="palette-grid">
+                    {% for question in exam.questions %}
+                    <div class="palette-item {% if loop.first %}current{% endif %}"
+                         data-question="{{ loop.index }}"
+                         onclick="goToQuestion({{ loop.index }})">
+                        {{ loop.index }}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <div class="panel-title">Legend</div>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-box answered"></div>
+                        <span>Answered</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box flagged"></div>
+                        <span>Flagged</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box current"></div>
+                        <span>Current</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box not-answered"></div>
+                        <span>Not Answered</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <div class="panel-title">Statistics</div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="statAnswered">0</div>
+                        <div class="stat-label">Answered</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="statUnanswered">{{ exam.questions|length }}</div>
+                        <div class="stat-label">Remaining</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="submit-section">
+                <button class="btn-submit-exam" onclick="showSubmitModal()">
+                    ✓ Submit Examination
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Exam State
+        let currentQuestion = 1;
+        const totalQuestions = {{ exam.questions|length }};
+        let timeRemaining = {{ exam.duration_minutes * 60 }};
+        let timerInterval = null;
+        let examStarted = false;
+        let violations = 0;
+        const maxViolations = 3;
+
+        const questions = {{ questions_json|tojson }};
+        const examId = {{ exam.id }};
+        const marksPerQuestion = {{ exam.marks_per_question }};
+        const negativeMarks = {{ exam.negative_marks }};
+        const passingPercentage = {{ exam.passing_percentage }};
+
+        // Start Exam
+        function startExam() {
+            document.getElementById('instructionsModal').classList.remove('active');
+            examStarted = true;
+            startTimer();
+            enterFullScreen();
+            startProctoring();
+        }
+
+        // Timer
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    alert('Time is up! Your exam will be submitted automatically.');
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            const timerElement = document.getElementById('timer');
+            timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+            timerElement.classList.remove('warning', 'danger');
+            if (timeRemaining <= 60) {
+                timerElement.classList.add('danger');
+            } else if (timeRemaining <= 300) {
+                timerElement.classList.add('warning');
+            }
+        }
+
+        // Full Screen
+        function enterFullScreen() {
+            const elem = document.documentElement;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen();
+            } else if (elem.webkitRequestFullscreen) {
+                elem.webkitRequestFullscreen();
+            } else if (elem.msRequestFullscreen) {
+                elem.msRequestFullscreen();
+            }
+        }
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                enterFullScreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // Proctoring
+        function startProctoring() {
+            // Tab visibility change
+            document.addEventListener('visibilitychange', () => {
+                if (examStarted && document.hidden) {
+                    recordViolation('Tab switch detected');
+                }
+            });
+
+            // Window blur
+            window.addEventListener('blur', () => {
+                if (examStarted) {
+                    recordViolation('Window focus lost');
+                }
+            });
+
+            // Fullscreen exit
+            document.addEventListener('fullscreenchange', () => {
+                if (examStarted && !document.fullscreenElement) {
+                    recordViolation('Fullscreen exited');
+                    setTimeout(enterFullScreen, 100);
+                }
+            });
+
+            // Prevent right-click
+            document.addEventListener('contextmenu', e => e.preventDefault());
+
+            // Prevent copy/paste
+            document.addEventListener('copy', e => e.preventDefault());
+            document.addEventListener('paste', e => e.preventDefault());
+            document.addEventListener('cut', e => e.preventDefault());
+
+            // Prevent keyboard shortcuts
+            document.addEventListener('keydown', e => {
+                if (
+                    (e.ctrlKey && (e.key === 'c' || e.key === 'v' || e.key === 'a' || e.key === 'p' || e.key === 's')) ||
+                    (e.key === 'F12') ||
+                    (e.ctrlKey && e.shiftKey && e.key === 'I')
+                ) {
+                    e.preventDefault();
+                }
+            });
+        }
+
+        function recordViolation(reason) {
+            violations++;
+            document.getElementById('violationCount').textContent = violations;
+            document.getElementById('warningCount').textContent = violations;
+            document.getElementById('violationBanner').classList.add('active');
+            document.getElementById('warningModal').classList.add('active');
+
+            if (violations >= maxViolations) {
+                alert('Maximum violations reached! Your exam will be submitted.');
+                submitExam();
+            }
+        }
+
+        function dismissWarning() {
+            document.getElementById('warningModal').classList.remove('active');
+            enterFullScreen();
+        }
+
+        // Navigation
+        function goToQuestion(num) {
+            if (num < 1 || num > totalQuestions) return;
+
+            document.querySelectorAll('.question-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            document.querySelector(`[data-question="${num}"]`).classList.add('active');
+
+            document.querySelectorAll('.palette-item').forEach(item => {
+                item.classList.remove('current');
+            });
+            document.querySelector(`.palette-item[data-question="${num}"]`).classList.add('current');
+
+            currentQuestion = num;
+        }
+
+        // Select Option
+        function selectOption(element, questionNum) {
+            const container = element.parentElement;
+            container.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            element.querySelector('input').checked = true;
+
+            const paletteItem = document.querySelector(`.palette-item[data-question="${questionNum}"]`);
+            paletteItem.classList.add('answered');
+
+            updateStats();
+        }
+
+        // Clear Response
+        function clearResponse(questionNum, questionId) {
+            const inputs = document.querySelectorAll(`input[name="question_${questionId}"]`);
+            inputs.forEach(input => {
+                input.checked = false;
+                input.closest('.option').classList.remove('selected');
+            });
+
+            const paletteItem = document.querySelector(`.palette-item[data-question="${questionNum}"]`);
+            paletteItem.classList.remove('answered');
+
+            updateStats();
+        }
+
+        // Flag Question
+        function toggleFlag(questionNum) {
+            const paletteItem = document.querySelector(`.palette-item[data-question="${questionNum}"]`);
+            const flagBtn = document.querySelector(`[data-question="${questionNum}"] .btn-flag`);
+
+            paletteItem.classList.toggle('flagged');
+            flagBtn.classList.toggle('flagged');
+
+            updateStats();
+        }
+
+        // Update Stats
+        function updateStats() {
+            const answered = document.querySelectorAll('.palette-item.answered').length;
+            const flagged = document.querySelectorAll('.palette-item.flagged').length;
+            const unanswered = totalQuestions - answered;
+
+            document.getElementById('statAnswered').textContent = answered;
+            document.getElementById('statUnanswered').textContent = unanswered;
+            document.getElementById('answeredCount').textContent = answered;
+            document.getElementById('unansweredCount').textContent = unanswered;
+            document.getElementById('flaggedCount').textContent = flagged;
+        }
+
+        // Submit Modal
+        function showSubmitModal() {
+            updateStats();
+            document.getElementById('submitModal').classList.add('active');
+        }
+
+        function closeSubmitModal() {
+            document.getElementById('submitModal').classList.remove('active');
+        }
+
+        // Submit Exam
+        async function submitExam() {
+            clearInterval(timerInterval);
+            document.getElementById('submitModal').classList.remove('active');
+
+            const formData = new FormData(document.getElementById('examForm'));
+            const answers = {};
+
+            questions.forEach(question => {
+                const answer = formData.get(`question_${question.id}`);
+                answers[question.id] = answer || null;
+            });
+
+            let correctCount = 0;
+            let wrongCount = 0;
+            let unansweredCount = 0;
+
+            questions.forEach(question => {
+                const userAnswer = answers[question.id];
+                if (userAnswer === null) {
+                    unansweredCount++;
+                } else if (userAnswer === question.correct_answer) {
+                    correctCount++;
+                } else {
+                    wrongCount++;
+                }
+            });
+
+            const totalScore = (correctCount * marksPerQuestion) - (wrongCount * negativeMarks);
+            const totalMarks = questions.length * marksPerQuestion;
+            const percentage = ((totalScore / totalMarks) * 100).toFixed(2);
+
+            try {
+                const response = await fetch('/api/exam/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        exam_id: examId,
+                        answers: answers,
+                        score: totalScore,
+                        total_marks: totalMarks,
+                        percentage: percentage,
+                        correct_count: correctCount,
+                        wrong_count: wrongCount,
+                        unanswered_count: unansweredCount,
+                        violations: violations
+                    })
+                });
+
+                if (response.ok) {
+                    if (document.fullscreenElement) {
+                        document.exitFullscreen();
+                    }
+                    window.location.href = `/student/exam/${examId}/result`;
+                } else {
+                    alert('Failed to submit exam. Please try again.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to submit exam. Please try again.');
+            }
+        }
+
+        // Mobile Panel Toggle
+        function togglePanel() {
+            document.getElementById('rightPanel').classList.toggle('expanded');
+        }
+
+        // Prevent page unload
+        window.addEventListener('beforeunload', (e) => {
+            if (examStarted) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+    </script>
+</body>
+</html>

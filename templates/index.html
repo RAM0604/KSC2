@@ -1,0 +1,2535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excellence Academy - Shaping Futures Since 2012</title>
+    <meta name="description" content="For 14 years, our institute has transformed ambitions into achievements with 2000+ successful selections and 80+ experienced faculty members.">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --accent-yellow: #FFD700;
+            --text-dark: #1a1a2e;
+            --text-light: #666;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --footer-dark: #1a1a2e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            padding: 0.75rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo img {
+            height: 55px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        /* Main Navigation */
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 1rem 1.25rem;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-blue);
+            background: rgba(0,51,102,0.05);
+            border-bottom: 3px solid var(--primary-blue);
+        }
+
+        .nav-link svg {
+            transition: transform 0.3s;
+        }
+
+        .nav-item:hover .nav-link svg {
+            transform: rotate(180deg);
+        }
+
+        /* Mega Menu for Courses */
+        .mega-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            min-width: 600px;
+            background: var(--white);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            border-radius: 12px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .nav-item:hover .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .mega-menu-header {
+            background: linear-gradient(135deg, var(--primary-blue), #002244);
+            padding: 1.25rem 1.5rem;
+            color: white;
+        }
+
+        .mega-menu-header h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .mega-menu-header p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .mega-menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            padding: 1rem;
+            gap: 0.5rem;
+        }
+
+        .mega-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            text-decoration: none;
+            color: var(--text-dark);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .mega-menu-item:hover {
+            background: linear-gradient(135deg, rgba(0,51,102,0.08), rgba(245,166,35,0.08));
+            transform: translateX(5px);
+        }
+
+        .mega-menu-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary-blue), #004488);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .mega-menu-item:hover .mega-menu-icon {
+            background: linear-gradient(135deg, #F5A623, #e6951f);
+            transform: scale(1.1);
+        }
+
+        .mega-menu-content h5 {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+            color: var(--primary-blue);
+        }
+
+        .mega-menu-content p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+
+        .mega-menu-footer {
+            background: var(--bg-light);
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eee;
+        }
+
+        .mega-menu-footer a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .mega-menu-footer a:hover {
+            color: #F5A623;
+            gap: 0.75rem;
+        }
+
+        /* Simple Dropdown (for other items if needed) */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background: var(--white);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            border-top: 3px solid var(--primary-blue);
+            border-radius: 0 0 8px 8px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .nav-item:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.85rem 1.25rem;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-menu a:hover {
+            background: var(--bg-light);
+            color: var(--primary-blue);
+            border-left: 3px solid var(--primary-blue);
+            padding-left: 1.5rem;
+        }
+
+        /* Nav Right */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-right a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 0.6rem 1rem;
+            transition: all 0.3s;
+            border-radius: 4px;
+        }
+
+        .nav-right a:hover {
+            color: var(--primary-blue);
+            background: rgba(0,51,102,0.05);
+        }
+
+        .login-btn {
+            background: var(--primary-blue) !important;
+            color: var(--white) !important;
+            padding: 0.6rem 1.25rem !important;
+        }
+
+        .login-btn:hover {
+            background: #002244 !important;
+        }
+
+        /* User Profile Dropdown */
+        .user-menu {
+            position: relative;
+        }
+
+        .user-avatar-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .user-avatar-btn:hover {
+            background: rgba(0,51,102,0.05);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .user-name {
+            font-weight: 500;
+            color: var(--text-dark);
+            max-width: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            min-width: 200px;
+            background: var(--white);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            border-top: 3px solid var(--primary-blue);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1001;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .user-menu:hover .user-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .user-dropdown-header {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+
+        .user-dropdown-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .user-dropdown-email {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .user-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.85rem 1rem;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .user-dropdown a:hover {
+            background: var(--bg-light);
+            color: var(--primary-blue);
+        }
+
+        .user-dropdown a svg {
+            width: 18px;
+            height: 18px;
+            opacity: 0.7;
+        }
+
+        .user-dropdown .logout-link {
+            border-top: 1px solid #eee;
+            color: #dc3545;
+        }
+
+        .user-dropdown .logout-link:hover {
+            background: #fff5f5;
+            color: #dc3545;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: calc(100vh - 140px);
+            min-height: 350px;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: -20%;
+            left: 50%;
+            width: 150%;
+            height: auto;
+            min-height: 130%;
+            transform: translateX(-50%) scale(0.70);
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.1) 100%);
+            z-index: 0;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-banner {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--accent-yellow);
+            padding: 1.25rem 0 1.5rem;
+            clip-path: polygon(0 40%, 50% 0, 50% 0, 100% 40%, 100% 100%, 0 100%);
+            z-index: 1;
+        }
+
+        .hero-text {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.25rem;
+            font-style: italic;
+            padding-top: 0.4rem;
+        }
+
+        .hero-text span {
+            color: var(--primary-blue);
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 2.5rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-section p {
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        /* Testimonial Section */
+        .testimonial-section {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .testimonial-content {
+            position: relative;
+        }
+
+        .quote-mark {
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            color: var(--primary-blue);
+            line-height: 1;
+            opacity: 0.8;
+        }
+
+        .quote-mark.end {
+            text-align: right;
+            margin-top: -2rem;
+        }
+
+        .testimonial-text {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin: 1rem 0 2rem;
+        }
+
+        .testimonial-text strong {
+            font-weight: 700;
+        }
+
+        .testimonial-author {
+            display: inline-block;
+            background: var(--accent-yellow);
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+        }
+
+        .testimonial-author span {
+            color: var(--primary-blue);
+        }
+
+        .testimonial-image {
+            position: relative;
+        }
+
+        .testimonial-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            clip-path: polygon(15% 0, 100% 0, 100% 85%, 85% 100%, 0 100%, 0 15%);
+        }
+
+        /* Programs Section */
+        .programs-section {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .program-card {
+            display: flex;
+            background: var(--bg-light);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-bottom: 3px solid var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .program-image {
+            width: 200px;
+            height: 180px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .program-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex-grow: 1;
+        }
+
+        .program-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .program-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .program-arrow {
+            background: var(--primary-blue);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            align-self: center;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        /* Research Section */
+        .research-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 600px;
+        }
+
+        .research-image {
+            position: relative;
+        }
+
+        .research-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .research-content {
+            background: var(--accent-yellow);
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .research-label {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .research-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .research-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+        }
+
+        .research-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 2px solid var(--primary-blue);
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            color: var(--primary-blue);
+            font-weight: 600;
+            text-decoration: none;
+            width: fit-content;
+            transition: all 0.3s;
+        }
+
+        .research-btn:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 5rem 2rem;
+            text-align: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .stats-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            font-style: italic;
+            margin-bottom: 3rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--primary-blue);
+            font-style: italic;
+        }
+
+        .stat-item p {
+            font-size: 1rem;
+            color: var(--text-light);
+            max-width: 200px;
+            margin: 0 auto;
+        }
+
+        .stats-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-blue);
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid var(--primary-blue);
+            padding-bottom: 0.25rem;
+        }
+
+        /* Announcement Ticker */
+        .announcement-ticker {
+            background: linear-gradient(135deg, #003366 0%, #004080 100%);
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ticker-header {
+            display: flex;
+            align-items: stretch;
+        }
+
+        .ticker-label {
+            background: #F5A623;
+            color: #003366;
+            font-weight: 700;
+            padding: 1rem 2rem;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+            z-index: 2;
+        }
+
+        .ticker-label svg {
+            animation: ring 1s ease infinite;
+        }
+
+        @keyframes ring {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(15deg); }
+            50% { transform: rotate(-15deg); }
+            75% { transform: rotate(10deg); }
+        }
+
+        .ticker-wrapper {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .ticker-track {
+            display: flex;
+            animation: ticker-scroll 30s linear infinite;
+            white-space: nowrap;
+        }
+
+        .ticker-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes ticker-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .ticker-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2.5rem;
+            color: white;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-right: 1px solid rgba(255,255,255,0.2);
+            text-decoration: none;
+        }
+
+        .ticker-item:hover {
+            background: rgba(245, 166, 35, 0.2);
+            color: #F5A623;
+        }
+
+        .ticker-item .new-badge {
+            background: #e74c3c;
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-weight: 700;
+            text-transform: uppercase;
+            animation: pulse-badge 1.5s ease infinite;
+        }
+
+        @keyframes pulse-badge {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .ticker-item .date {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+
+        .ticker-link {
+            background: #F5A623;
+            color: #003366;
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .ticker-link:hover {
+            background: #e6951f;
+        }
+
+        /* Exams & Notifications Section */
+        .exams-notifications-section {
+            background: var(--bg-light);
+            padding: 4rem 2rem;
+        }
+
+        .exams-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .exams-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .exams-header .yellow-text {
+            color: #F5A623;
+        }
+
+        .exams-header .blue-underline {
+            color: #003366;
+            position: relative;
+        }
+
+        .exams-header .blue-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #003366;
+        }
+
+        .exams-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .exams-column {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .exams-column.yellow-bg {
+            background: #F5A623;
+        }
+
+        .exams-column.navy-bg {
+            background: #003366;
+        }
+
+        .exams-column h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .exams-column.yellow-bg h3 {
+            color: #003366;
+        }
+
+        .exams-column.navy-bg h3 {
+            color: #F5A623;
+        }
+
+        /* Vertical Carousel Container */
+        .vertical-carousel {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .carousel-track {
+            display: flex;
+            flex-direction: column;
+            animation: scrollVertical 15s linear infinite;
+        }
+
+        .carousel-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scrollVertical {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(-50%);
+            }
+        }
+
+        .exams-column.yellow-bg .vertical-carousel::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .exams-column.yellow-bg .vertical-carousel::-webkit-scrollbar-track {
+            background: rgba(0,51,102,0.2);
+            border-radius: 4px;
+        }
+
+        .exams-column.yellow-bg .vertical-carousel::-webkit-scrollbar-thumb {
+            background: #003366;
+            border-radius: 4px;
+        }
+
+        .exams-column.navy-bg .vertical-carousel::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .exams-column.navy-bg .vertical-carousel::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
+        }
+
+        .exams-column.navy-bg .vertical-carousel::-webkit-scrollbar-thumb {
+            background: #F5A623;
+            border-radius: 4px;
+        }
+
+        .exam-item, .notification-item {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+        }
+
+        .exam-item:hover {
+            background: rgba(0,51,102,0.15);
+            padding-left: 1.5rem;
+            transform: scale(1.02);
+        }
+
+        .notification-item:hover {
+            background: rgba(255,255,255,0.15);
+            padding-left: 1.5rem;
+            transform: scale(1.02);
+        }
+
+        .exam-item.highlighted {
+            background: #003366;
+            color: white;
+            padding: 1rem;
+            border: 2px solid #002244;
+            margin: 0.5rem 0;
+        }
+
+        .exam-item.highlighted strong {
+            color: white;
+        }
+
+        .exam-item.highlighted span {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .exam-item strong, .notification-item strong {
+            display: block;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .exams-column.yellow-bg .exam-item strong {
+            color: var(--text-dark);
+        }
+
+        .exams-column.navy-bg .notification-item strong {
+            color: white;
+        }
+
+        .exam-item span {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            opacity: 0.8;
+        }
+
+        .notification-item span {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .notification-item {
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* See More Button */
+        .see-more-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            align-self: flex-start;
+        }
+
+        .exams-column.yellow-bg .see-more-btn {
+            background: #003366;
+            color: white;
+        }
+
+        .exams-column.yellow-bg .see-more-btn:hover {
+            background: #002244;
+            transform: translateX(5px);
+        }
+
+        .exams-column.navy-bg .see-more-btn {
+            background: #F5A623;
+            color: #003366;
+        }
+
+        .exams-column.navy-bg .see-more-btn:hover {
+            background: #e6951f;
+            transform: translateX(5px);
+        }
+
+        .see-more-btn svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s;
+        }
+
+        .see-more-btn:hover svg {
+            transform: translateX(3px);
+        }
+
+        @media (max-width: 768px) {
+            .exams-container {
+                grid-template-columns: 1fr;
+            }
+
+            .exams-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .ticker-label {
+                padding: 0.75rem 1rem;
+                font-size: 0.8rem;
+            }
+
+            .ticker-item {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.85rem;
+            }
+
+            .ticker-link {
+                padding: 0.75rem 1rem;
+            }
+
+            .see-more-btn {
+                align-self: center;
+            }
+        }
+
+        /* Super Footer */
+        footer {
+            background: var(--footer-dark);
+            color: var(--white);
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-contact-section {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-logo img {
+            height: 60px;
+        }
+
+        .footer-logo span {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--primary-blue);
+        }
+
+        .contact-btn:hover {
+            background: transparent;
+            border-color: var(--white);
+        }
+
+        .contact-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .contact-btn .btn-label {
+            font-size: 0.85rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .contact-btn .btn-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .footer-links-row {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            padding-top: 1rem;
+        }
+
+        .footer-links-row a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links-row a:hover {
+            color: var(--accent-yellow);
+        }
+
+        .footer-map-section {
+            position: relative;
+        }
+
+        .footer-map-section iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            border: none;
+            filter: grayscale(30%);
+        }
+
+        /* Footer Main Content */
+        .footer-main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .footer-about {
+            padding-right: 2rem;
+        }
+
+        .footer-about p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-top: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-yellow);
+            border-color: var(--primary-blue);
+        }
+
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            margin-bottom: 1.25rem;
+            color: var(--white);
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--accent-yellow);
+        }
+
+        .footer-col a {
+            display: block;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            margin-bottom: 0.6rem;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent-yellow);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            background: rgba(0,0,0,0.2);
+            padding: 1.25rem 2rem;
+        }
+
+        .footer-bottom-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Scroll to top */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--primary-blue);
+            border-radius: 50%;
+            background: var(--white);
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            z-index: 999;
+            opacity: 0;
+        }
+
+        .scroll-top:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.75rem;
+            cursor: pointer;
+            color: var(--primary-blue);
+            padding: 0.5rem;
+            z-index: 1001;
+        }
+
+        .mobile-menu-btn:hover {
+            color: var(--accent-yellow);
+        }
+
+        /* Mobile Navigation Overlay */
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Mobile Navigation Menu */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            max-width: 85%;
+            height: 100%;
+            background: var(--white);
+            z-index: 1200;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.15);
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary-blue), #002244);
+            color: white;
+        }
+
+        .mobile-nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .mobile-nav-close {
+            background: none;
+            border: none;
+            font-size: 1.75rem;
+            color: white;
+            cursor: pointer;
+            padding: 0.25rem;
+        }
+
+        .mobile-nav-links {
+            padding: 1rem 0;
+        }
+
+        .mobile-nav-links a {
+            display: block;
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s;
+        }
+
+        .mobile-nav-links a:hover {
+            background: var(--bg-light);
+            color: var(--primary-blue);
+            padding-left: 2rem;
+        }
+
+        .mobile-nav-links a svg {
+            margin-right: 0.75rem;
+            vertical-align: middle;
+        }
+
+        .mobile-nav-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #eee;
+            margin-top: auto;
+        }
+
+        .mobile-login-btn {
+            display: block;
+            width: 100%;
+            padding: 0.875rem 1.5rem;
+            background: var(--primary-blue);
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .mobile-login-btn:hover {
+            background: #002244;
+        }
+
+        .mobile-user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            background: var(--bg-light);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .mobile-user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-blue);
+        }
+
+        .mobile-user-details h4 {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            margin-bottom: 0.2rem;
+        }
+
+        .mobile-user-details span {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .main-nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .footer-main {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .testimonial-section {
+                grid-template-columns: 1fr;
+            }
+
+            .research-section {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-map-section iframe {
+                min-height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-right {
+                display: none;
+            }
+
+            .hero-text {
+                font-size: 2rem;
+            }
+
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .program-card {
+                flex-direction: column;
+            }
+
+            .program-image {
+                width: 100%;
+                height: 200px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-contact-section {
+                padding: 2rem;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+            }
+
+            .research-content h2 {
+                font-size: 2rem;
+            }
+
+            .footer-bottom-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Enhanced Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0 1rem;
+            }
+            
+            .logo img {
+                height: 45px;
+            }
+            
+            .hero {
+                height: auto;
+                min-height: 280px;
+                aspect-ratio: 16/10;
+            }
+            
+            .hero-video, .hero-image {
+                position: relative;
+                height: auto;
+                width: 100%;
+                object-fit: contain;
+                transform: none;
+            }
+            
+            .hero-banner {
+                position: relative;
+                padding: 1.5rem 0.5rem 1.5rem;
+                clip-path: none;
+                margin-top: -1px;
+            }
+            
+            .hero-text {
+                font-size: 1.2rem;
+                padding: 0.5rem 1rem 0;
+                line-height: 1.4;
+            }
+            
+            .about-section {
+                padding: 2rem 1rem;
+            }
+            
+            .about-section p {
+                font-size: 1rem;
+                line-height: 1.7;
+            }
+            
+            .testimonial-section {
+                padding: 2rem 1rem;
+                gap: 2rem;
+            }
+            
+            .testimonial-content {
+                order: 2;
+            }
+            
+            .testimonial-image {
+                order: 1;
+            }
+            
+            .testimonial-image img {
+                height: 300px;
+                clip-path: none;
+                border-radius: 12px;
+            }
+            
+            .quote-mark {
+                font-size: 4rem;
+            }
+            
+            .testimonial-text {
+                font-size: 1rem;
+            }
+            
+            .programs-section {
+                padding: 2rem 1rem;
+            }
+            
+            .program-arrow {
+                width: 40px;
+                height: 40px;
+                margin-right: 0.75rem;
+            }
+            
+            .program-content h3 {
+                font-size: 1.2rem;
+            }
+            
+            .program-content p {
+                font-size: 0.85rem;
+            }
+            
+            .research-section {
+                min-height: auto;
+            }
+            
+            .research-image img {
+                height: 250px;
+            }
+            
+            .research-content {
+                padding: 2rem 1.5rem;
+            }
+            
+            .research-content h2 {
+                font-size: 1.75rem;
+            }
+            
+            .research-content p {
+                font-size: 0.95rem;
+            }
+            
+            .stats-section {
+                padding: 2rem 1rem;
+            }
+            
+            .stats-section h2 {
+                font-size: 1.75rem;
+                margin-bottom: 2rem;
+            }
+            
+            .stat-item h3 {
+                font-size: 2.5rem;
+            }
+            
+            .stat-item p {
+                font-size: 0.85rem;
+            }
+            
+            .exams-section {
+                padding: 2rem 1rem;
+            }
+            
+            .exams-header h2 {
+                font-size: 1.5rem;
+            }
+            
+            .exams-column {
+                padding: 1.5rem;
+            }
+            
+            .exams-column h3 {
+                font-size: 1.1rem;
+            }
+            
+            .exam-item {
+                padding: 0.75rem;
+            }
+            
+            .exam-item strong {
+                font-size: 0.9rem;
+            }
+            
+            .footer-contact-section {
+                padding: 1.5rem;
+            }
+            
+            .footer-logo img {
+                height: 45px;
+            }
+            
+            .footer-logo span {
+                font-size: 1.2rem;
+            }
+            
+            .contact-btn {
+                padding: 0.75rem 1rem;
+            }
+            
+            .contact-btn .btn-value {
+                font-size: 0.95rem;
+            }
+            
+            .footer-main {
+                padding: 2rem 1rem;
+                gap: 1.5rem;
+            }
+            
+            .footer-about {
+                padding-right: 0;
+            }
+            
+            .footer-col h4 {
+                font-size: 1rem;
+                margin-bottom: 1rem;
+            }
+            
+            .footer-col a {
+                font-size: 0.85rem;
+            }
+            
+            .footer-bottom {
+                padding: 1rem;
+            }
+            
+            .footer-bottom-content {
+                font-size: 0.8rem;
+            }
+            
+            .ticker-header {
+                flex-direction: column;
+            }
+            
+            .ticker-label {
+                padding: 0.5rem 1rem;
+                font-size: 0.75rem;
+                justify-content: center;
+            }
+            
+            .ticker-wrapper {
+                padding: 0.5rem 0;
+            }
+            
+            .ticker-item {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                min-height: 200px;
+                max-height: 280px;
+            }
+            
+            .hero-text {
+                font-size: 1rem;
+            }
+            
+            .hero-banner {
+                padding: 0.75rem 0.5rem 1rem;
+                clip-path: polygon(0 25%, 50% 0, 50% 0, 100% 25%, 100% 100%, 0 100%);
+            }
+            
+            .about-section p {
+                font-size: 0.9rem;
+            }
+            
+            .quote-mark {
+                font-size: 3rem;
+            }
+            
+            .testimonial-text {
+                font-size: 0.9rem;
+                margin: 0.5rem 0 1rem;
+            }
+            
+            .testimonial-author {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .program-content {
+                padding: 1rem;
+            }
+            
+            .program-content h3 {
+                font-size: 1.1rem;
+            }
+            
+            .research-content h2 {
+                font-size: 1.5rem;
+            }
+            
+            .stat-item h3 {
+                font-size: 2rem;
+            }
+            
+            .ticker-label {
+                display: none;
+            }
+            
+            .exams-header h2 {
+                font-size: 1.25rem;
+            }
+            
+            .footer-links-row {
+                gap: 1rem;
+            }
+            
+            .footer-links-row a {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+    <!-- SweetAlert2 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo" style="text-decoration: none;">
+                <img src="https://i.ibb.co/wZdSRvms/KUTTY-LOGO.png" alt="Excellence Academy Logo">
+            </a>
+            
+            <!-- Main Navigation with Dropdowns -->
+            <nav class="main-nav">
+                <div class="nav-item">
+                    <a href="/courses" class="nav-link">
+                        Courses
+                        <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/>
+                        </svg>
+                    </a>
+                    <div class="mega-menu">
+                        <div class="mega-menu-header">
+                            <h4>Explore Our Courses</h4>
+                            <p>Comprehensive coaching for competitive exams</p>
+                        </div>
+                        <div class="mega-menu-grid">
+                            <a href="/courses?category=TET" class="mega-menu-item">
+                                <div class="mega-menu-icon">📚</div>
+                                <div class="mega-menu-content">
+                                    <h5>TET Coaching</h5>
+                                    <p>Teacher Eligibility Test preparation</p>
+                                </div>
+                            </a>
+                            <a href="/courses?category=DSC" class="mega-menu-item">
+                                <div class="mega-menu-icon">🎓</div>
+                                <div class="mega-menu-content">
+                                    <h5>DSC Coaching</h5>
+                                    <p>District Selection Committee exams</p>
+                                </div>
+                            </a>
+                            <a href="/courses?category=Banking" class="mega-menu-item">
+                                <div class="mega-menu-icon">🏦</div>
+                                <div class="mega-menu-content">
+                                    <h5>Banking & SSC</h5>
+                                    <p>Bank PO, Clerk & SSC preparation</p>
+                                </div>
+                            </a>
+                            <a href="/courses?category=Railway" class="mega-menu-item">
+                                <div class="mega-menu-icon">🚂</div>
+                                <div class="mega-menu-content">
+                                    <h5>Railway Exams</h5>
+                                    <p>RRB, NTPC & Group D coaching</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="mega-menu-footer">
+                            <a href="/courses">
+                                View All Courses
+                                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
+                                </svg>
+                            </a>
+                            <span style="color: var(--text-light); font-size: 0.85rem;">50+ Courses Available</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="/exams" class="nav-link">Exams</a>
+                </div>
+                <div class="nav-item">
+                    <a href="/announcements" class="nav-link">Announcements</a>
+                </div>
+                <div class="nav-item">
+                    <a href="#about" class="nav-link">About</a>
+                </div>
+                <div class="nav-item">
+                    <a href="/profile" class="nav-link">Profile</a>
+                </div>
+                <div class="nav-item">
+                    <a href="/blogs" class="nav-link">Success Stories</a>
+                </div>
+                <div class="nav-item">
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+            </nav>
+
+            <div class="nav-right">
+                {% if session.get('user_id') %}
+                <!-- Logged In User Menu -->
+                <div class="user-menu">
+                    <button class="user-avatar-btn">
+                        <div class="user-avatar">{{ current_user.name[0].upper() if current_user else 'U' }}</div>
+                        <span class="user-name">{{ current_user.name if current_user else 'User' }}</span>
+                        <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/>
+                        </svg>
+                    </button>
+                    <div class="user-dropdown">
+                        <div class="user-dropdown-header">
+                            <div class="user-dropdown-name">{{ current_user.name if current_user else 'User' }}</div>
+                            <div class="user-dropdown-email">{{ current_user.email if current_user else '' }}</div>
+                        </div>
+                        <a href="/student/dashboard">
+                            <svg fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 4a.5.5 0 0 1 .5.5V6a.5.5 0 0 1-1 0V4.5A.5.5 0 0 1 8 4zM3.732 5.732a.5.5 0 0 1 .707 0l.915.914a.5.5 0 1 1-.708.708l-.914-.915a.5.5 0 0 1 0-.707zM2 10a.5.5 0 0 1 .5-.5h1.586a.5.5 0 0 1 0 1H2.5A.5.5 0 0 1 2 10zm9.5 0a.5.5 0 0 1 .5-.5h1.5a.5.5 0 0 1 0 1H12a.5.5 0 0 1-.5-.5zm.754-4.246a.389.389 0 0 0-.527-.02L7.547 9.31a.91.91 0 1 0 1.302 1.258l3.434-4.297a.389.389 0 0 0-.029-.518z"/>
+                                <path fill-rule="evenodd" d="M0 10a8 8 0 1 1 15.547 2.661c-.442 1.253-1.845 1.602-2.932 1.25C11.309 13.488 9.475 13 8 13c-1.474 0-3.31.488-4.615.911-1.087.352-2.49.003-2.932-1.25A7.988 7.988 0 0 1 0 10zm8-7a7 7 0 0 0-6.603 9.329c.203.575.923.876 1.68.63C4.397 12.533 6.358 12 8 12s3.604.532 4.923.96c.757.245 1.477-.056 1.68-.631A7 7 0 0 0 8 3z"/>
+                            </svg>
+                            My Dashboard
+                        </a>
+                        <a href="/profile/settings">
+                            <svg fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                                <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+                            </svg>
+                            Profile Settings
+                        </a>
+                        <a href="javascript:void(0)" onclick="confirmLogout()" class="logout-link">
+                            <svg fill="currentColor" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0v2z"/>
+                                <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3z"/>
+                            </svg>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+                {% else %}
+                <!-- Not Logged In -->
+                <a href="/login" class="login-btn">Login / Register</a>
+                {% endif %}
+            </div>
+            
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav-overlay" onclick="toggleMobileMenu()"></div>
+    <nav class="mobile-nav">
+        <div class="mobile-nav-header">
+            <span class="mobile-nav-logo">Kutty Study Circle</span>
+            <button class="mobile-nav-close" onclick="toggleMobileMenu()">✕</button>
+        </div>
+
+        <div class="mobile-nav-links">
+            <a href="/courses">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811V2.828zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492V2.687zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783z"/>
+                </svg>
+                Courses
+            </a>
+            <a href="/exams">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M5.5 2A3.5 3.5 0 0 0 2 5.5v5A3.5 3.5 0 0 0 5.5 14h5a3.5 3.5 0 0 0 3.5-3.5V8a.5.5 0 0 1 1 0v2.5a4.5 4.5 0 0 1-4.5 4.5h-5A4.5 4.5 0 0 1 1 10.5v-5A4.5 4.5 0 0 1 5.5 1H8a.5.5 0 0 1 0 1H5.5z"/>
+                    <path d="M16 3a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                </svg>
+                Exams
+            </a>
+            <a href="/announcements">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2zM8 1.918l-.797.161A4.002 4.002 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4.002 4.002 0 0 0-3.203-3.92L8 1.917z"/>
+                </svg>
+                Announcements
+            </a>
+            <a href="/about">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                    <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
+                </svg>
+                About
+            </a>
+            <a href="/profile">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                    <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+                </svg>
+                Profile
+            </a>
+            <a href="/success-stories">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M2.866 14.85c-.078.444.36.791.746.593l4.39-2.256 4.389 2.256c.386.198.824-.149.746-.592l-.83-4.73 3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696L8.465.792a.513.513 0 0 0-.927 0L5.354 5.12l-4.898.696c-.441.062-.612.636-.283.95l3.523 3.356-.83 4.73zm4.905-2.767-3.686 1.894.694-3.957a.565.565 0 0 0-.163-.505L1.71 6.745l4.052-.576a.525.525 0 0 0 .393-.288L8 2.223l1.847 3.658a.525.525 0 0 0 .393.288l4.052.575-2.906 2.77a.565.565 0 0 0-.163.506l.694 3.957-3.686-1.894a.503.503 0 0 0-.461 0z"/>
+                </svg>
+                Success Stories
+            </a>
+            <a href="/contact">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555ZM0 4.697v7.104l5.803-3.558L0 4.697ZM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-1.239-.757Zm3.436-.586L16 11.801V4.697l-5.803 3.546Z"/>
+                </svg>
+                Contact
+            </a>
+        </div>
+
+        <div class="mobile-nav-footer">
+            {% if current_user.is_authenticated %}
+            <div class="mobile-user-info">
+                <img src="{{ current_user.profile_picture or url_for('static', filename='uploads/profile_pics/default.png') }}" alt="Profile" class="mobile-user-avatar">
+                <div class="mobile-user-details">
+                    <h4>{{ current_user.name }}</h4>
+                    <span>{{ current_user.email }}</span>
+                </div>
+            </div>
+            <a href="javascript:void(0)" onclick="confirmLogout()" class="mobile-login-btn" style="background: #dc3545;">Logout</a>
+            {% else %}
+            <a href="/login" class="mobile-login-btn">Login / Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="{{ url_for('static', filename='uploads/Hero/KSC.mp4') }}" type="video/mp4">
+            <!-- Fallback image if video doesn't load -->
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-banner">
+            <h1 class="hero-text">Ignite your <span>future</span></h1>
+        </div>
+    </section>
+
+    <!-- Announcement Ticker -->
+    <section class="announcement-ticker">
+        <div class="ticker-header">
+            <div class="ticker-label">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2zM8 1.918l-.797.161A4.002 4.002 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4.002 4.002 0 0 0-3.203-3.92L8 1.917zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5.002 5.002 0 0 1 13 6c0 .88.32 4.2 1.22 6z"/>
+                </svg>
+                Announcements
+            </div>
+            <div class="ticker-wrapper">
+                <div class="ticker-track">
+                    {% for announcement in ticker_announcements %}
+                    <a href="{{ announcement.link_url or '/announcements' }}" class="ticker-item" {% if announcement.link_url %}target="_blank"{% endif %}>
+                        {% if announcement.is_new %}<span class="new-badge">New</span>{% endif %}
+                        {{ announcement.title }}
+                        <span class="date">{{ announcement.date.strftime('%d-%m-%Y') }}</span>
+                    </a>
+                    {% endfor %}
+                    <!-- Duplicate for seamless scrolling -->
+                    {% for announcement in ticker_announcements %}
+                    <a href="{{ announcement.link_url or '/announcements' }}" class="ticker-item" {% if announcement.link_url %}target="_blank"{% endif %}>
+                        {% if announcement.is_new %}<span class="new-badge">New</span>{% endif %}
+                        {{ announcement.title }}
+                        <span class="date">{{ announcement.date.strftime('%d-%m-%Y') }}</span>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            <a href="/announcements" class="ticker-link">
+                View All
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <p>For the past 14 years, our institute has been shaping futures and transforming ambitions into achievements. What began as a small vision to support dedicated learners has grown into a trusted educational institution. From government exam preparation to academic excellence, we advance ideas across disciplines to make our students' lives, and the future, ever better.</p>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="testimonial-section">
+        <div class="testimonial-content">
+            <div class="quote-mark">"</div>
+            <p class="testimonial-text">I chose Excellence Academy because of its <strong>structured curriculum that fosters academic growth</strong>, making it easy to pursue different subjects. The institute's personalized attention and dedicated faculty also allowed me to prioritize strong personal connections and my career goals!</p>
+            <div class="testimonial-author">RK<span>'24</span></div>
+        </div>
+        <div class="testimonial-image">
+            <img src="https://i.ibb.co/mV6pY161/RK-Master-copy.jpg"  alt="Successful Student">
+            <div class="quote-mark end" style="position: absolute; bottom: 1rem; right: 1rem; color: var(--primary-blue);">"</div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="programs-section" id="programs">
+        <div class="programs-grid">
+            <a href="/courses" class="program-card">
+                <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&h=300&fit=crop" alt="Government Exam Coaching" class="program-image">
+                <div class="program-content">
+                    <h3>Government Exam Coaching</h3>
+                    <p>Comprehensive preparation for TNPSC, SSC, Banking, and Railway examinations</p>
+                </div>
+                <div class="program-arrow">→</div>
+            </a>
+            <a href="/courses" class="program-card">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&h=300&fit=crop" alt="How to Apply" class="program-image">
+                <div class="program-content">
+                    <h3>How to Apply</h3>
+                    <p>Review admissions process and application instructions</p>
+                </div>
+                <div class="program-arrow">→</div>
+            </a>
+            <a href="/courses" class="program-card">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=300&fit=crop" alt="Academic Excellence" class="program-image">
+                <div class="program-content">
+                    <h3>Academic Excellence</h3>
+                    <p>Discover the impact behind our result-oriented approach</p>
+                </div>
+                <div class="program-arrow">→</div>
+            </a>
+            <a href="/courses" class="program-card">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&h=300&fit=crop" alt="Personal Guidance" class="program-image">
+                <div class="program-content">
+                    <h3>Personal Guidance</h3>
+                    <p>See how we're advancing career opportunities for our students</p>
+                </div>
+                <div class="program-arrow">→</div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section class="research-section" id="research">
+        <div class="research-image">
+            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&h=600&fit=crop" alt="Teaching Excellence">
+        </div>
+        <div class="research-content">
+            <span class="research-label">Excellence in Education</span>
+            <h2>Teaching that transforms lives</h2>
+            <p>Our faculty don't settle for what is—they are driven by what could be. By exploring new teaching methods with dedication and passion, we drive student success that has a transformative and lifelong impact on careers and futures.</p>
+            <a href="/profile" class="research-btn">Discover our teaching approach →</a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <h2>Where dedication drives breakthroughs</h2>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>2000+</h3>
+                <p>Successful student selections in government exams</p>
+            </div>
+            <div class="stat-item">
+                <h3>14</h3>
+                <p>Years of Excellence in Competitive Exam Coaching</p>
+            </div>
+            <div class="stat-item">
+                <h3>80+</h3>
+                <p>Experienced & Passionate Faculty Members</p>
+            </div>
+            <div class="stat-item">
+                <h3>#1</h3>
+                <p>Trusted Institute for Government Exam Preparation</p>
+            </div>
+        </div>
+        <a href="/profile" class="stats-link">What sets us apart →</a>
+    </section>
+
+    <!-- Exams & Notifications Section -->
+    <section class="exams-notifications-section" id="exams">
+        <div class="exams-header">
+            <h2><span class="yellow-text">Exams</span> & <span class="blue-underline">Notifications</span></h2>
+        </div>
+        <div class="exams-container">
+            <div class="exams-column yellow-bg">
+                <h3>Upcoming Exams</h3>
+                <div class="vertical-carousel" id="examsCarousel">
+                    <div class="carousel-track" id="examsTrack">
+                        {% for exam in upcoming_exams %}
+                        <div class="exam-item {% if loop.index == 1 %}highlighted{% endif %}" onclick="window.location.href='/student/exams'">
+                            <strong>{{ exam.title }}</strong>
+                            <span>{{ exam.category }} | Duration: {{ exam.duration_minutes }} min</span>
+                        </div>
+                        {% endfor %}
+                        {% for exam in exam_announcements %}
+                        <div class="exam-item" onclick="window.location.href='/announcements'">
+                            <strong>{{ exam.title }}</strong>
+                            <span>Date: {{ exam.date.strftime('%d-%m-%Y') }}</span>
+                        </div>
+                        {% endfor %}
+                        {% if not upcoming_exams and not exam_announcements %}
+                        <div class="exam-item">
+                            <strong>No upcoming exams</strong>
+                            <span>Check back soon</span>
+                        </div>
+                        {% endif %}
+                        <!-- Duplicate for seamless loop -->
+                        {% for exam in upcoming_exams %}
+                        <div class="exam-item" onclick="window.location.href='/student/exams'">
+                            <strong>{{ exam.title }}</strong>
+                            <span>{{ exam.category }} | Duration: {{ exam.duration_minutes }} min</span>
+                        </div>
+                        {% endfor %}
+                        {% for exam in exam_announcements %}
+                        <div class="exam-item" onclick="window.location.href='/announcements'">
+                            <strong>{{ exam.title }}</strong>
+                            <span>Date: {{ exam.date.strftime('%d-%m-%Y') }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <a href="/student/exams" class="see-more-btn">
+                    See all exams
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+            </div>
+            <div class="exams-column navy-bg">
+                <h3>Notifications</h3>
+                <div class="vertical-carousel" id="notificationsCarousel">
+                    <div class="carousel-track" id="notificationsTrack">
+                        {% for notification in notification_announcements %}
+                        <div class="notification-item" onclick="window.location.href='/announcements'">
+                            <strong>{{ notification.title }}</strong>
+                            <span>Date: {{ notification.date.strftime('%d-%m-%Y') }}</span>
+                        </div>
+                        {% endfor %}
+                        {% if not notification_announcements %}
+                        <div class="notification-item">
+                            <strong>No new notifications</strong>
+                            <span>Check back soon</span>
+                        </div>
+                        {% endif %}
+                        <!-- Duplicate for seamless loop -->
+                        {% for notification in notification_announcements %}
+                        <div class="notification-item" onclick="window.location.href='/announcements'">
+                            <strong>{{ notification.title }}</strong>
+                            <span>Date: {{ notification.date.strftime('%d-%m-%Y') }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <a href="/announcements" class="see-more-btn">
+                    See more announcements
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Super Footer -->
+    <footer id="contact">
+        <!-- Top Section with Contact & Map -->
+        <div class="footer-top">
+            <div class="footer-contact-section">
+                <div class="footer-logo">
+                    <img src="https://i.ibb.co/wZdSRvms/KUTTY-LOGO.png" alt="Excellence Academy">
+                    <span>Excellence Academy</span>
+                </div>
+                
+                <div class="contact-buttons">
+                    <a href="tel:+919876543210" class="contact-btn">
+                        <svg fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                        </svg>
+                        <div>
+                            <div class="btn-label">Contact us</div>
+                            <div class="btn-value">+91 98765 43210</div>
+                        </div>
+                    </a>
+                    <a href="https://maps.google.com/?q=Chittoor,Andhra+Pradesh" target="_blank" class="contact-btn">
+                        <svg fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        </svg>
+                        <div>
+                            <div class="btn-label">See maps and directions</div>
+                            <div class="btn-value">Chittoor, Andhra Pradesh</div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="footer-links-row">
+                    <a href="#">Feedback</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Emergency Information</a>
+                </div>
+            </div>
+            
+            <div class="footer-map-section">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d124407.87456780953!2d79.0509!3d13.2167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bad5173e67cc131%3A0x7a3b8c9d8e5f2c0!2sChittoor%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1705678901234!5m2!1sen!2sin"
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+
+        <!-- Footer Main Content -->
+        <div class="footer-main">
+            <div class="footer-about">
+                <p>For 14 years, Excellence Academy has been the trusted choice for thousands of students preparing for government exams. Our commitment to quality education, experienced faculty, and result-oriented approach makes us the #1 coaching institute in Chittoor.</p>
+                <div class="social-links">
+                    <a href="#" title="Facebook">
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="#" title="Instagram">
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                    <a href="#" title="YouTube">
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+                    <a href="#" title="WhatsApp">
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="#">Home</a>
+                <a href="#">About Us</a>
+                <a href="#">Our Programs</a>
+                <a href="#">Admissions</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Programs</h4>
+                <a href="#">TNPSC Coaching</a>
+                <a href="#">SSC Preparation</a>
+                <a href="#">Banking Exams</a>
+                <a href="#">Railway Exams</a>
+                <a href="#">Academic Courses</a>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <a href="#">Study Materials</a>
+                <a href="#">Online Classes</a>
+                <a href="#">Test Series</a>
+                <a href="#">Current Affairs</a>
+                <a href="#">Previous Papers</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <a href="#">Main Road, Chittoor</a>
+                <a href="#">Andhra Pradesh 517001</a>
+                <a href="tel:+919876543210"> +91 98765 43210</a>
+                <a href="mailto:kuttyStudyCircle@gmail.com">kuttyStudyCircle@gmail.com</a>
+                <a href="#">Mon-Sat: 8AM - 8PM</a>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="footer-bottom-content">
+                <p>© 2024 Excellence Academy. All rights reserved. | 14 Years of Shaping Futures in Chittoor, AP</p>
+                <div class="footer-links-row">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <a href="#" class="scroll-top">↑</a>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Show/hide scroll to top button
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.querySelector('.scroll-top');
+            if (window.pageYOffset > 300) {
+                scrollTop.style.opacity = '1';
+            } else {
+                scrollTop.style.opacity = '0';
+            }
+        });
+
+        // Logout confirmation function
+        function confirmLogout() {
+            Swal.fire({
+                title: 'Logout',
+                text: 'Are you sure you want to logout?',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#003366',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Yes, Logout',
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = '/logout';
+                }
+            });
+        }
+
+        // Check for logout success and show SweetAlert
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('logout') === 'success') {
+            // Remove the query parameter from URL without refresh
+            window.history.replaceState({}, document.title, window.location.pathname);
+
+            // Show SweetAlert logout success message
+            Swal.fire({
+                icon: 'success',
+                title: 'Logged Out Successfully',
+                text: 'You have been logged out from your account.',
+                confirmButtonColor: '#003366',
+                confirmButtonText: 'OK',
+                timer: 3000,
+                timerProgressBar: true,
+                showClass: {
+                    popup: 'animate__animated animate__fadeInDown'
+                },
+                hideClass: {
+                    popup: 'animate__animated animate__fadeOutUp'
+                }
+            });
+        }
+
+        // Ensure video autoplay
+        document.addEventListener('DOMContentLoaded', function() {
+            const video = document.querySelector('.hero-video');
+            if (video) {
+                video.muted = true;
+                video.play().catch(function(error) {
+                    console.log('Video autoplay failed:', error);
+                });
+            }
+        });
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const mobileNav = document.querySelector('.mobile-nav');
+            const mobileOverlay = document.querySelector('.mobile-nav-overlay');
+
+            mobileNav.classList.toggle('active');
+            mobileOverlay.classList.toggle('active');
+
+            // Prevent body scroll when menu is open
+            if (mobileNav.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Close mobile menu on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const mobileNav = document.querySelector('.mobile-nav');
+                if (mobileNav.classList.contains('active')) {
+                    toggleMobileMenu();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

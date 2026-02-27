@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Course - Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --accent-yellow: #FFD700;
+            --text-dark: #1a1a2e;
+            --text-light: #666;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --sidebar-bg: #1a1a2e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            background: var(--bg-light);
+        }
+
+        .admin-layout { display: flex; min-height: 100vh; }
+
+        .sidebar {
+            width: 260px;
+            background: var(--sidebar-bg);
+            color: var(--white);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-header { padding: 1.5rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .sidebar-logo img { height: 40px; }
+        .sidebar-logo span { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; }
+
+        .sidebar-nav { padding: 1rem 0; }
+
+        .nav-item {
+            padding: 0.875rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .nav-item:hover, .nav-item.active { background: #2a2a3e; color: var(--accent-yellow); }
+        .nav-item svg { width: 20px; height: 20px; }
+
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            padding: 2rem;
+            width: calc(100% - 260px);
+        }
+
+        .top-bar {
+            background: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .top-bar h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+        }
+
+        .btn-back {
+            padding: 0.75rem 1.5rem;
+            background: #6c757d;
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-back:hover { background: #5a6268; }
+
+        .wizard-container {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .wizard-header {
+            padding: 2rem;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .wizard-header h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .step-indicators {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .step-indicator {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            color: var(--text-light);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-indicator.active .step-number {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .step-indicator.completed .step-number {
+            background: #28a745;
+            color: var(--white);
+        }
+
+        .step-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .step-indicator.active .step-label {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .wizard-content {
+            padding: 2rem;
+            min-height: 400px;
+        }
+
+        .wizard-step {
+            display: none;
+        }
+
+        .wizard-step.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .subject-list {
+            margin-top: 1.5rem;
+        }
+
+        .subject-item {
+            background: var(--bg-light);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .subject-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-item {
+            background: var(--white);
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 0.75rem;
+            border-left: 3px solid var(--primary-blue);
+        }
+
+        .btn-add {
+            padding: 0.5rem 1rem;
+            background: #28a745;
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            margin-right: 0.5rem;
+        }
+
+        .btn-add:hover { background: #218838; }
+
+        .btn-remove {
+            padding: 0.25rem 0.75rem;
+            background: #dc3545;
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .btn-remove:hover { background: #c82333; }
+
+        .wizard-footer {
+            padding: 1.5rem 2rem;
+            border-top: 2px solid var(--bg-light);
+            display: flex;
+            justify-content: space-between;
+            background: var(--white);
+        }
+
+        .btn-primary {
+            padding: 0.75rem 1.5rem;
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover { background: #002244; }
+
+        .btn-secondary {
+            padding: 0.75rem 1.5rem;
+            background: #6c757d;
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-secondary:hover { background: #5a6268; }
+
+        .alert {
+            padding: 0.75rem 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .alert.active { display: block; }
+        .alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .alert-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        .step-title {
+            margin-bottom: 1.5rem;
+            color: var(--primary-blue);
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="/admin/dashboard" class="sidebar-logo">
+                    <img src="https://i.ibb.co/wZdSRvms/KUTTY-LOGO.png" alt="Logo">
+                    <span>Excellence</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="/admin/dashboard" class="nav-item">
+                    <svg fill="currentColor" viewBox="0 0 16 16"><path d="M8 4a.5.5 0 0 1 .5.5V6a.5.5 0 0 1-1 0V4.5A.5.5 0 0 1 8 4z"/></svg>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="/admin/courses" class="nav-item active">
+                    <svg fill="currentColor" viewBox="0 0 16 16"><path d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811V2.828z"/></svg>
+                    <span>Courses</span>
+                </a>
+
+                <a href="/admin/announcements" class="nav-item">
+                    <svg fill="currentColor" viewBox="0 0 16 16"><path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2z"/></svg>
+                    <span>Announcements</span>
+                </a>
+
+                <a href="/admin/exams" class="nav-item">
+                    <svg fill="currentColor" viewBox="0 0 16 16"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5z"/></svg>
+                    <span>Exams</span>
+                </a>
+
+                <a href="/admin/blogs" class="nav-item">
+                    <svg fill="currentColor" viewBox="0 0 16 16"><path d="M2 1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h9.586a2 2 0 0 1 1.414.586l2 2V2a1 1 0 0 0-1-1H2z"/></svg>
+                    <span>Blogs</span>
+                </a>
+
+                <a href="/admin/students" class="nav-item">
+                    <svg fill="currentColor" viewBox="0 0 16 16"><path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1h8z"/></svg>
+                    <span>Students</span>
+                </a>
+
+                <a href="/logout" class="nav-item" style="margin-top: auto;">
+                    <svg fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0v2z"/></svg>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <h1>Create New Course</h1>
+                <a href="/admin/courses" class="btn-back">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+                    </svg>
+                    Back to Courses
+                </a>
+            </div>
+
+            <div id="alert" class="alert"></div>
+
+            <div class="wizard-container">
+                <div class="wizard-header">
+                    <div class="step-indicators">
+                        <div class="step-indicator active" data-step="1">
+                            <div class="step-number">1</div>
+                            <div class="step-label">Course Info</div>
+                        </div>
+                        <div class="step-indicator" data-step="2">
+                            <div class="step-number">2</div>
+                            <div class="step-label">Add Subjects</div>
+                        </div>
+                        <div class="step-indicator" data-step="3">
+                            <div class="step-number">3</div>
+                            <div class="step-label">Content</div>
+                        </div>
+                        <div class="step-indicator" data-step="4">
+                            <div class="step-number">4</div>
+                            <div class="step-label">Pricing</div>
+                        </div>
+                        <div class="step-indicator" data-step="5">
+                            <div class="step-number">5</div>
+                            <div class="step-label">Preview</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wizard-content">
+                    <div class="wizard-step active" data-step="1">
+                        <h3 class="step-title">Course Basic Information</h3>
+
+                        <div class="form-group">
+                            <label>Course Name *</label>
+                            <input type="text" id="courseName" required placeholder="Enter course name">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Course Description *</label>
+                            <textarea id="courseDescription" required placeholder="Enter course description"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Thumbnail Image URL</label>
+                            <input type="text" id="courseThumbnail" placeholder="Enter image URL">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Category *</label>
+                            <select id="courseCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="Government Job">Government Job</option>
+                                <option value="Academic">Academic</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Sub Category</label>
+                            <select id="courseSubCategory">
+                                <option value="">Select Sub Category</option>
+                                <option value="TET">TET</option>
+                                <option value="DSC">DSC</option>
+                                <option value="SSC">SSC</option>
+                                <option value="RRB">RRB</option>
+                                <option value="SI">SI</option>
+                                <option value="Group 2">Group 2</option>
+                                <option value="TNPSC">TNPSC</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="wizard-step" data-step="2">
+                        <h3 class="step-title">Add Subjects to Course</h3>
+
+                        <button type="button" onclick="addSubject()" class="btn-add">+ Add Subject</button>
+
+                        <div id="subjectsList" class="subject-list"></div>
+                    </div>
+
+                    <div class="wizard-step" data-step="3">
+                        <h3 class="step-title">Add Content to Subjects</h3>
+                        <p style="color: var(--text-light); margin-bottom: 1rem;">Add videos, PDFs, and information to each subject</p>
+
+                        <div id="contentManagement"></div>
+                    </div>
+
+                    <div class="wizard-step" data-step="4">
+                        <h3 class="step-title">Set Course Pricing</h3>
+
+                        <div class="form-group">
+                            <label>Original Price (₹) *</label>
+                            <input type="number" id="courseOriginalPrice" required placeholder="Enter price" min="0" step="0.01">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Display Price (Strike-through)</label>
+                            <input type="number" id="courseDisplayPrice" placeholder="Enter display price" min="0" step="0.01">
+                            <small style="color: var(--text-light);">This will be shown with a strike-through to show discount</small>
+                        </div>
+                    </div>
+
+                    <div class="wizard-step" data-step="5">
+                        <h3 class="step-title">Preview & Publish</h3>
+                        <div id="coursePreview"></div>
+                    </div>
+                </div>
+
+                <div class="wizard-footer">
+                    <a href="/admin/courses" class="btn-secondary">Cancel</a>
+                    <div>
+                        <button type="button" id="prevBtn" class="btn-secondary" onclick="previousStep()" style="display:none; margin-right: 0.5rem;">← Previous</button>
+                        <button type="button" id="nextBtn" class="btn-primary" onclick="nextStep()">Next →</button>
+                        <button type="button" id="publishBtn" class="btn-primary" onclick="publishCourse()" style="display:none;">Publish Course</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        let courseData = {
+            subjects: []
+        };
+
+        function updateStepIndicators() {
+            document.querySelectorAll('.step-indicator').forEach((indicator, index) => {
+                const step = index + 1;
+                indicator.classList.remove('active', 'completed');
+
+                if (step < currentStep) {
+                    indicator.classList.add('completed');
+                } else if (step === currentStep) {
+                    indicator.classList.add('active');
+                }
+            });
+
+            document.querySelectorAll('.wizard-step').forEach((step, index) => {
+                step.classList.remove('active');
+                if (index + 1 === currentStep) {
+                    step.classList.add('active');
+                }
+            });
+
+            document.getElementById('prevBtn').style.display = currentStep > 1 ? 'inline-block' : 'none';
+            document.getElementById('nextBtn').style.display = currentStep < 5 ? 'inline-block' : 'none';
+            document.getElementById('publishBtn').style.display = currentStep === 5 ? 'inline-block' : 'none';
+        }
+
+        function nextStep() {
+            if (validateCurrentStep()) {
+                if (currentStep === 2) {
+                    buildContentManagement();
+                } else if (currentStep === 4) {
+                    showPreview();
+                }
+
+                currentStep++;
+                updateStepIndicators();
+            }
+        }
+
+        function previousStep() {
+            currentStep--;
+            updateStepIndicators();
+        }
+
+        function validateCurrentStep() {
+            if (currentStep === 1) {
+                if (!document.getElementById('courseName').value ||
+                    !document.getElementById('courseDescription').value ||
+                    !document.getElementById('courseCategory').value) {
+                    alert('Please fill all required fields');
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        let subjectCounter = 0;
+
+        function addSubject() {
+            subjectCounter++;
+            const subjectId = `subject_${subjectCounter}`;
+
+            const subjectHTML = `
+                <div class="subject-item" id="${subjectId}">
+                    <div class="subject-header">
+                        <strong>Subject ${subjectCounter}</strong>
+                        <button type="button" class="btn-remove" onclick="removeSubject('${subjectId}')">Remove</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Subject Title *</label>
+                        <input type="text" class="subject-title" required placeholder="Enter subject title">
+                    </div>
+                    <div class="form-group">
+                        <label>Subject Description</label>
+                        <textarea class="subject-description" placeholder="Enter subject description"></textarea>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('subjectsList').insertAdjacentHTML('beforeend', subjectHTML);
+        }
+
+        function removeSubject(subjectId) {
+            document.getElementById(subjectId).remove();
+        }
+
+        function buildContentManagement() {
+            const subjects = [];
+            document.querySelectorAll('.subject-item').forEach((item, index) => {
+                const title = item.querySelector('.subject-title').value;
+                const description = item.querySelector('.subject-description').value;
+                subjects.push({
+                    title,
+                    description,
+                    sections: []
+                });
+            });
+
+            courseData.subjects = subjects;
+
+            const contentDiv = document.getElementById('contentManagement');
+            contentDiv.innerHTML = '';
+
+            if (subjects.length === 0) {
+                contentDiv.innerHTML = '<p style="color: var(--text-light);">No subjects added. Go back to add subjects first.</p>';
+                return;
+            }
+
+            subjects.forEach((subject, index) => {
+                contentDiv.innerHTML += `
+                    <div class="subject-item">
+                        <h4 style="margin-bottom: 1rem; color: var(--primary-blue);">${subject.title}</h4>
+                        <button type="button" class="btn-add" onclick="addContent(${index}, 'video')">+ Add Video</button>
+                        <button type="button" class="btn-add" onclick="addContent(${index}, 'pdf')">+ Add PDF</button>
+                        <button type="button" class="btn-add" onclick="addContent(${index}, 'description')">+ Add Info</button>
+                        <div id="content_${index}" style="margin-top: 1rem;"></div>
+                    </div>
+                `;
+            });
+        }
+
+        function addContent(subjectIndex, type) {
+            const contentId = `content_${subjectIndex}_${Date.now()}`;
+            let contentHTML = '';
+
+            if (type === 'video') {
+                contentHTML = `
+                    <div class="section-item" id="${contentId}">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <strong>📹 Video</strong>
+                            <button type="button" class="btn-remove" onclick="removeContent('${contentId}')">×</button>
+                        </div>
+                        <input type="text" placeholder="Video Title" class="content-title" style="width: 100%; margin-bottom: 0.5rem; padding: 0.5rem; border: 1px solid #e0e0e0; border-radius: 4px;">
+                        <input type="text" placeholder="YouTube Link" class="content-url" style="width: 100%; padding: 0.5rem; border: 1px solid #e0e0e0; border-radius: 4px;">
+                    </div>
+                `;
+            } else if (type === 'pdf') {
+                contentHTML = `
+                    <div class="section-item" id="${contentId}">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <strong>📄 PDF</strong>
+                            <button type="button" class="btn-remove" onclick="removeContent('${contentId}')">×</button>
+                        </div>
+                        <input type="text" placeholder="PDF Title" class="content-title" style="width: 100%; margin-bottom: 0.5rem; padding: 0.5rem; border: 1px solid #e0e0e0; border-radius: 4px;">
+                        <input type="text" placeholder="PDF URL" class="content-url" style="width: 100%; padding: 0.5rem; border: 1px solid #e0e0e0; border-radius: 4px;">
+                    </div>
+                `;
+            } else {
+                contentHTML = `
+                    <div class="section-item" id="${contentId}">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <strong>📝 Information</strong>
+                            <button type="button" class="btn-remove" onclick="removeContent('${contentId}')">×</button>
+                        </div>
+                        <input type="text" placeholder="Title" class="content-title" style="width: 100%; margin-bottom: 0.5rem; padding: 0.5rem; border: 1px solid #e0e0e0; border-radius: 4px;">
+                        <textarea placeholder="Content" class="content-url" style="width: 100%; padding: 0.5rem; border: 1px solid #e0e0e0; border-radius: 4px; min-height: 80px;"></textarea>
+                    </div>
+                `;
+            }
+
+            document.getElementById(`content_${subjectIndex}`).insertAdjacentHTML('beforeend', contentHTML);
+        }
+
+        function removeContent(contentId) {
+            document.getElementById(contentId).remove();
+        }
+
+        function showPreview() {
+            const courseName = document.getElementById('courseName').value;
+            const courseDescription = document.getElementById('courseDescription').value;
+            const category = document.getElementById('courseCategory').value;
+            const originalPrice = document.getElementById('courseOriginalPrice').value;
+            const displayPrice = document.getElementById('courseDisplayPrice').value;
+
+            let preview = `
+                <div style="background: var(--bg-light); padding: 1.5rem; border-radius: 6px;">
+                    <h3 style="color: var(--primary-blue); margin-bottom: 1rem;">${courseName}</h3>
+                    <p style="color: var(--text-light); margin-bottom: 1rem;">${courseDescription}</p>
+                    <p><strong>Category:</strong> ${category}</p>
+                    <p><strong>Subjects:</strong> ${courseData.subjects.length}</p>
+                    <p style="font-size: 1.5rem; font-weight: 700; color: var(--primary-blue); margin-top: 1rem;">
+                        ₹${originalPrice}
+                        ${displayPrice ? `<span style="text-decoration: line-through; color: var(--text-light); font-size: 1.1rem;">₹${displayPrice}</span>` : ''}
+                    </p>
+                </div>
+
+                <h4 style="margin-top: 2rem; margin-bottom: 1rem; color: var(--primary-blue);">Course Content:</h4>
+            `;
+
+            courseData.subjects.forEach((subject, index) => {
+                const contentDiv = document.getElementById(`content_${index}`);
+                const contentItems = contentDiv ? contentDiv.querySelectorAll('.section-item') : [];
+
+                preview += `
+                    <div style="background: var(--bg-light); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
+                        <h5 style="color: var(--primary-blue);">${subject.title}</h5>
+                        <p style="color: var(--text-light); font-size: 0.9rem;">${contentItems.length} items</p>
+                    </div>
+                `;
+            });
+
+            document.getElementById('coursePreview').innerHTML = preview;
+        }
+
+        async function publishCourse() {
+            const basicCourseData = {
+                name: document.getElementById('courseName').value,
+                description: document.getElementById('courseDescription').value,
+                thumbnail_url: document.getElementById('courseThumbnail').value,
+                category: document.getElementById('courseCategory').value,
+                sub_category: document.getElementById('courseSubCategory').value,
+                original_price: parseFloat(document.getElementById('courseOriginalPrice').value),
+                display_price: parseFloat(document.getElementById('courseDisplayPrice').value) || parseFloat(document.getElementById('courseOriginalPrice').value),
+                is_active: true
+            };
+
+            try {
+                const courseResponse = await fetch('/api/admin/course', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(basicCourseData)
+                });
+
+                const courseResult = await courseResponse.json();
+
+                if (!courseResult.success) {
+                    showAlert('Failed to create course', 'error');
+                    return;
+                }
+
+                const courseId = courseResult.course_id;
+
+                for (let i = 0; i < courseData.subjects.length; i++) {
+                    const subject = courseData.subjects[i];
+
+                    const subjectResponse = await fetch('/api/admin/subject', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            course_id: courseId,
+                            name: subject.title,
+                            description: subject.description,
+                            order_index: i
+                        })
+                    });
+
+                    const subjectResult = await subjectResponse.json();
+
+                    if (!subjectResult.success) {
+                        showAlert(`Failed to create subject: ${subject.title}`, 'error');
+                        continue;
+                    }
+
+                    const subjectId = subjectResult.subject_id;
+
+                    const contentDiv = document.getElementById(`content_${i}`);
+                    if (contentDiv) {
+                        const contentItems = contentDiv.querySelectorAll('.section-item');
+
+                        for (let j = 0; j < contentItems.length; j++) {
+                            const item = contentItems[j];
+                            const titleInput = item.querySelector('.content-title');
+                            const urlInput = item.querySelector('.content-url');
+
+                            if (!titleInput || !urlInput) continue;
+
+                            const title = titleInput.value.trim();
+                            const url = urlInput.value.trim();
+
+                            if (!title || !url) continue;
+
+                            let contentType = 'text';
+                            if (item.querySelector('strong')?.textContent.includes('Video')) {
+                                contentType = 'video';
+                            } else if (item.querySelector('strong')?.textContent.includes('PDF')) {
+                                contentType = 'pdf';
+                            }
+
+                            const contentResponse = await fetch('/api/admin/content', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    subject_id: subjectId,
+                                    content_type: contentType,
+                                    title: title,
+                                    content_url: url,
+                                    order_index: j,
+                                    is_free: false
+                                })
+                            });
+
+                            const contentResult = await contentResponse.json();
+
+                            if (!contentResult.success) {
+                                console.error(`Failed to create content: ${title}`);
+                            }
+                        }
+                    }
+                }
+
+                showAlert('Course created successfully with all subjects and content!', 'success');
+                setTimeout(() => window.location.href = '/admin/courses', 1500);
+
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('An error occurred while creating the course', 'error');
+            }
+        }
+
+        function showAlert(message, type) {
+            const alert = document.getElementById('alert');
+            alert.className = `alert alert-${type} active`;
+            alert.textContent = message;
+            setTimeout(() => alert.classList.remove('active'), 5000);
+        }
+    </script>
+</body>
+</html>

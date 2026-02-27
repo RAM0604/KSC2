@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Management - Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --accent-gold: #FFD700;
+            --bg-light: #f8f9fa;
+            --text-light: #666;
+            --white: #ffffff;
+            --success: #28a745;
+            --danger: #dc3545;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: var(--bg-light);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 2rem 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--accent-gold);
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            color: var(--white);
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 215, 0, 0.2);
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        .logout-btn {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.1);
+            color: var(--white);
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 80%;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            flex-grow: 1;
+            padding: 2rem;
+        }
+
+        .header {
+            background: var(--white);
+            padding: 1.5rem 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-blue);
+            font-size: 2rem;
+        }
+
+        .btn-primary {
+            padding: 0.75rem 1.5rem;
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #002244;
+        }
+
+        /* Exam Type Cards */
+        .exam-type-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .exam-type-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+            text-align: center;
+        }
+
+        .exam-type-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+            border-color: var(--primary-blue);
+        }
+
+        .exam-type-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .exam-type-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .exam-type-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Exams List */
+        .exams-list {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .exam-item {
+            padding: 1.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+        }
+
+        .exam-item:hover {
+            border-color: var(--primary-blue);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .exam-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .exam-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .exam-badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-online {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .badge-offline {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .badge-active {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .badge-scheduled {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .badge-completed {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .exam-meta {
+            display: flex;
+            gap: 2rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .exam-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-edit, .btn-delete, .btn-view {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-edit {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .btn-view {
+            background: #17a2b8;
+            color: var(--white);
+        }
+
+        .btn-delete {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            margin: 2rem auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .modal-header h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-blue);
+        }
+
+        .close-modal {
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-light);
+            background: none;
+            border: none;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-family: 'Open Sans', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        /* Questions Section */
+        .questions-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-light);
+            border-radius: 8px;
+        }
+
+        .question-item {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 2px solid #e0e0e0;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .question-number {
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .btn-remove-question {
+            background: var(--danger);
+            color: var(--white);
+            padding: 0.4rem 0.8rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn-add-question {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--success);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .marks-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: #e3f2fd;
+            border-radius: 8px;
+        }
+
+        .marks-info {
+            text-align: center;
+        }
+
+        .marks-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .marks-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--success);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 2rem;
+        }
+
+        .btn-submit:hover {
+            background: #218838;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .marks-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">Excellence Academy</div>
+
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/admin/dashboard" class="nav-link">
+                        <span>📊</span>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/admin/courses" class="nav-link">
+                        <span>📚</span>
+                        <span>Courses</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/admin/announcements" class="nav-link">
+                        <span>📢</span>
+                        <span>Announcements</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/admin/exams" class="nav-link active">
+                        <span>📝</span>
+                        <span>Exams</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/admin/students" class="nav-link">
+                        <span>👥</span>
+                        <span>Students</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <button onclick="logout()" class="logout-btn">Logout</button>
+    </aside>
+
+    <main class="main-content">
+        <div class="header">
+            <h1>Exam Management</h1>
+            <button class="btn-primary" onclick="showExamTypeSelection()">+ Create New Exam</button>
+        </div>
+
+        <!-- Exams List -->
+        <div class="exams-list">
+            <h2 style="font-family: 'Playfair Display', serif; color: var(--primary-blue); margin-bottom: 1.5rem;">All Exams</h2>
+
+            {% if exams %}
+            {% for exam in exams %}
+            <div class="exam-item">
+                <div class="exam-header">
+                    <div>
+                        <h3 class="exam-title">{{ exam.title }}</h3>
+                        <div class="exam-meta">
+                            <span>📅 Created: {{ exam.created_at.strftime('%d-%m-%Y') }}</span>
+                            <span>⏱️ Duration: {{ exam.duration_minutes }} min</span>
+                            <span>📊 Total Marks: {{ exam.total_marks }}</span>
+                            {% if exam.exam_type == 'online' %}
+                            <span>❓ Questions: {{ exam.questions|length }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; flex-direction: column; align-items: flex-end;">
+                        <span class="exam-badge badge-{{ exam.exam_type }}">{{ exam.exam_type.upper() }}</span>
+                        <span class="exam-badge badge-{{ 'active' if exam.is_active else 'completed' }}">
+                            {{ 'Active' if exam.is_active else 'Inactive' }}
+                        </span>
+                    </div>
+                </div>
+
+                {% if exam.description %}
+                <p style="color: var(--text-light); margin-bottom: 1rem;">{{ exam.description }}</p>
+                {% endif %}
+
+                {% if exam.start_time and exam.end_time %}
+                <div style="background: #fff3e0; padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem;">
+                    <strong>⏰ Schedule:</strong>
+                    {{ exam.start_time.strftime('%d-%m-%Y %I:%M %p') }} to {{ exam.end_time.strftime('%d-%m-%Y %I:%M %p') }}
+                </div>
+                {% endif %}
+
+                <div class="exam-actions">
+                    <button class="btn-view" onclick="viewExam({{ exam.id }})">👁️ View</button>
+                    <button class="btn-edit" onclick="editExam({{ exam.id }})">✏️ Edit</button>
+                    <button class="btn-delete" onclick="deleteExam({{ exam.id }})">🗑️ Delete</button>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-state-icon">📝</div>
+                <h3>No Exams Created Yet</h3>
+                <p>Click "Create New Exam" to get started</p>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <!-- Exam Type Selection Modal -->
+    <div class="modal" id="examTypeModal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2>Choose Exam Type</h2>
+                <button class="close-modal" onclick="closeModal('examTypeModal')">&times;</button>
+            </div>
+
+            <div class="exam-type-selection">
+                <div class="exam-type-card" onclick="showOnlineExamForm()">
+                    <div class="exam-type-icon">💻</div>
+                    <h3>Online Exam</h3>
+                    <p>Create interactive exams with MCQs, automatic scoring, timing, and instant results. Perfect for assessments and practice tests.</p>
+                </div>
+
+                <div class="exam-type-card" onclick="showOfflineExamForm()">
+                    <div class="exam-type-icon">📄</div>
+                    <h3>Offline Exam</h3>
+                    <p>Upload PDF exam papers for students to download and practice. Great for sharing previous year papers and mock tests.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Online Exam Form Modal -->
+    <div class="modal" id="onlineExamModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Online Exam</h2>
+                <button class="close-modal" onclick="closeModal('onlineExamModal')">&times;</button>
+            </div>
+
+            <form id="onlineExamForm">
+                <div class="form-group">
+                    <label class="form-label">Exam Title *</label>
+                    <input type="text" class="form-control" name="title" required placeholder="e.g., TET General Knowledge Mock Test 1">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" name="description" placeholder="Brief description of the exam"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Category *</label>
+                        <select class="form-control" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="TET">TET</option>
+                            <option value="DSC">DSC</option>
+                            <option value="SSC">SSC</option>
+                            <option value="RRB">RRB</option>
+                            <option value="Banking">Banking</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Duration (minutes) *</label>
+                        <input type="number" class="form-control" name="duration_minutes" required min="1" placeholder="e.g., 60">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Start Time *</label>
+                        <input type="datetime-local" class="form-control" name="start_time" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">End Time *</label>
+                        <input type="datetime-local" class="form-control" name="end_time" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Marks per Question *</label>
+                        <input type="number" class="form-control" id="marksPerQuestion" name="marks_per_question" required min="0" step="0.25" value="1" onchange="updateTotalMarks()">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Negative Marks per Wrong Answer</label>
+                        <input type="number" class="form-control" id="negativeMarks" name="negative_marks" min="0" step="0.25" value="0" placeholder="e.g., 0.25">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Passing Percentage *</label>
+                        <input type="number" class="form-control" name="passing_percentage" required min="0" max="100" value="40" placeholder="e.g., 40">
+                    </div>
+                </div>
+
+                <!-- Questions Section -->
+                <div class="questions-section">
+                    <h3 style="color: var(--primary-blue); margin-bottom: 1rem;">Questions</h3>
+                    <div id="questionsContainer">
+                        <!-- Questions will be added here -->
+                    </div>
+                    <button type="button" class="btn-add-question" onclick="addQuestion()">+ Add Question</button>
+                </div>
+
+                <!-- Marks Summary -->
+                <div class="marks-section">
+                    <div class="marks-info">
+                        <div class="marks-value" id="totalQuestions">0</div>
+                        <div class="marks-label">Total Questions</div>
+                    </div>
+                    <div class="marks-info">
+                        <div class="marks-value" id="totalMarks">0</div>
+                        <div class="marks-label">Total Marks</div>
+                    </div>
+                    <div class="marks-info">
+                        <div class="marks-value" id="passingMarks">0</div>
+                        <div class="marks-label">Passing Marks</div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">🚀 Publish Exam</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Offline Exam Form Modal -->
+    <div class="modal" id="offlineExamModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2>Create Offline Exam</h2>
+                <button class="close-modal" onclick="closeModal('offlineExamModal')">&times;</button>
+            </div>
+
+            <form id="offlineExamForm">
+                <div class="form-group">
+                    <label class="form-label">Exam Title *</label>
+                    <input type="text" class="form-control" name="title" required placeholder="e.g., TET Previous Year Paper 2023">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" name="description" placeholder="Brief description of the exam paper"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Category *</label>
+                        <select class="form-control" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="TET">TET</option>
+                            <option value="DSC">DSC</option>
+                            <option value="SSC">SSC</option>
+                            <option value="RRB">RRB</option>
+                            <option value="Banking">Banking</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Total Marks</label>
+                        <input type="number" class="form-control" name="total_marks" min="0" placeholder="e.g., 100">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Upload PDF *</label>
+                    <input type="file" class="form-control" name="pdf_file" accept=".pdf" required>
+                    <small style="color: var(--text-light); display: block; margin-top: 0.5rem;">Upload the exam paper in PDF format (max 10MB)</small>
+                </div>
+
+                <button type="submit" class="btn-submit">📤 Publish Offline Exam</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let questionCount = 0;
+
+        function showExamTypeSelection() {
+            document.getElementById('examTypeModal').classList.add('active');
+        }
+
+        function showOnlineExamForm() {
+            closeModal('examTypeModal');
+            document.getElementById('onlineExamModal').classList.add('active');
+            if (questionCount === 0) {
+                addQuestion(); // Add first question by default
+            }
+        }
+
+        function showOfflineExamForm() {
+            closeModal('examTypeModal');
+            document.getElementById('offlineExamModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function addQuestion() {
+            questionCount++;
+            const container = document.getElementById('questionsContainer');
+
+            const questionHTML = `
+                <div class="question-item" id="question-${questionCount}">
+                    <div class="question-header">
+                        <span class="question-number">Question ${questionCount}</span>
+                        <button type="button" class="btn-remove-question" onclick="removeQuestion(${questionCount})">Remove</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Question Text *</label>
+                        <textarea class="form-control" name="question_text_${questionCount}" required placeholder="Enter your question here"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Question Type *</label>
+                        <select class="form-control" name="question_type_${questionCount}" required>
+                            <option value="MCQ">Multiple Choice (MCQ)</option>
+                            <option value="True-False">True/False</option>
+                        </select>
+                    </div>
+
+                    <div class="options-grid">
+                        <div class="form-group">
+                            <label class="form-label">Option A *</label>
+                            <input type="text" class="form-control" name="option_a_${questionCount}" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Option B *</label>
+                            <input type="text" class="form-control" name="option_b_${questionCount}" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Option C</label>
+                            <input type="text" class="form-control" name="option_c_${questionCount}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Option D</label>
+                            <input type="text" class="form-control" name="option_d_${questionCount}">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Correct Answer *</label>
+                        <select class="form-control" name="correct_answer_${questionCount}" required>
+                            <option value="">Select Correct Answer</option>
+                            <option value="A">Option A</option>
+                            <option value="B">Option B</option>
+                            <option value="C">Option C</option>
+                            <option value="D">Option D</option>
+                        </select>
+                    </div>
+                </div>
+            `;
+
+            container.insertAdjacentHTML('beforeend', questionHTML);
+            updateTotalMarks();
+        }
+
+        function removeQuestion(id) {
+            document.getElementById(`question-${id}`).remove();
+            questionCount--;
+            updateTotalMarks();
+        }
+
+        function updateTotalMarks() {
+            const questionsInDOM = document.querySelectorAll('.question-item').length;
+            const marksPerQuestion = parseFloat(document.getElementById('marksPerQuestion')?.value || 1);
+            const totalMarks = questionsInDOM * marksPerQuestion;
+            const passingPercentage = parseFloat(document.querySelector('[name="passing_percentage"]')?.value || 40);
+            const passingMarks = (totalMarks * passingPercentage / 100).toFixed(2);
+
+            document.getElementById('totalQuestions').textContent = questionsInDOM;
+            document.getElementById('totalMarks').textContent = totalMarks;
+            document.getElementById('passingMarks').textContent = passingMarks;
+        }
+
+        // Online Exam Form Submission
+        document.getElementById('onlineExamForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const questions = [];
+
+            // Collect all questions
+            document.querySelectorAll('.question-item').forEach((item, index) => {
+                const questionNum = item.id.split('-')[1];
+                questions.push({
+                    question_text: formData.get(`question_text_${questionNum}`),
+                    question_type: formData.get(`question_type_${questionNum}`),
+                    option_a: formData.get(`option_a_${questionNum}`),
+                    option_b: formData.get(`option_b_${questionNum}`),
+                    option_c: formData.get(`option_c_${questionNum}`) || '',
+                    option_d: formData.get(`option_d_${questionNum}`) || '',
+                    correct_answer: formData.get(`correct_answer_${questionNum}`),
+                    order_index: index
+                });
+            });
+
+            if (questions.length === 0) {
+                alert('Please add at least one question!');
+                return;
+            }
+
+            const examData = {
+                exam_type: 'online',
+                title: formData.get('title'),
+                description: formData.get('description'),
+                category: formData.get('category'),
+                duration_minutes: parseInt(formData.get('duration_minutes')),
+                start_time: formData.get('start_time'),
+                end_time: formData.get('end_time'),
+                marks_per_question: parseFloat(formData.get('marks_per_question')),
+                negative_marks: parseFloat(formData.get('negative_marks') || 0),
+                passing_percentage: parseFloat(formData.get('passing_percentage')),
+                total_marks: questions.length * parseFloat(formData.get('marks_per_question')),
+                questions: questions
+            };
+
+            try {
+                const response = await fetch('/api/admin/exam/create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(examData)
+                });
+
+                if (response.ok) {
+                    alert('Exam created successfully! Notification sent to all students.');
+                    location.reload();
+                } else {
+                    const error = await response.json();
+                    alert('Error: ' + error.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to create exam. Please try again.');
+            }
+        });
+
+        // Offline Exam Form Submission
+        document.getElementById('offlineExamForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            formData.append('exam_type', 'offline');
+
+            try {
+                const response = await fetch('/api/admin/exam/create-offline', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    alert('Offline exam created successfully! Notification sent to all students.');
+                    location.reload();
+                } else {
+                    const error = await response.json();
+                    alert('Error: ' + error.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to create offline exam. Please try again.');
+            }
+        });
+
+        function viewExam(examId) {
+            window.location.href = `/admin/exam/${examId}/view`;
+        }
+
+        function editExam(examId) {
+            window.location.href = `/admin/exam/${examId}/edit`;
+        }
+
+        async function deleteExam(examId) {
+            if (!confirm('Are you sure you want to delete this exam? This action cannot be undone.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/admin/exam/${examId}/delete`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    alert('Exam deleted successfully!');
+                    location.reload();
+                } else {
+                    alert('Failed to delete exam');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to delete exam');
+            }
+        }
+
+        function logout() {
+            window.location.href = '/auth/logout';
+        }
+
+        // Close modal when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

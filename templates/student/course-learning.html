@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ course.name }} - Learning</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --accent-yellow: #FFD700;
+            --text-dark: #1a1a2e;
+            --text-light: #666;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --sidebar-bg: #f5f7fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            background: var(--bg-light);
+        }
+
+        /* Top Header */
+        .top-header {
+            background: var(--white);
+            padding: 0.75rem 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .course-title-header {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+        }
+
+        .header-actions a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            margin-left: 1rem;
+        }
+
+        .header-actions a:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Learning Layout */
+        .learning-layout {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            height: calc(100vh - 60px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--sidebar-bg);
+            overflow-y: auto;
+            border-right: 1px solid #e0e0e0;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .overall-progress {
+            margin-top: 1rem;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-blue);
+            transition: width 0.3s;
+        }
+
+        /* Subject Accordion */
+        .subjects-list {
+            padding: 0;
+        }
+
+        .subject-item {
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .subject-header {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .subject-header:hover {
+            background: rgba(0,51,102,0.05);
+        }
+
+        .subject-title {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .subject-toggle {
+            transition: transform 0.3s;
+        }
+
+        .subject-item.active .subject-toggle {
+            transform: rotate(180deg);
+        }
+
+        .subject-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .subject-item.active .subject-content {
+            max-height: 1000px;
+        }
+
+        .content-list {
+            padding: 0.5rem 0;
+        }
+
+        .content-item {
+            padding: 0.75rem 1.5rem 0.75rem 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .content-item:hover {
+            background: rgba(0,51,102,0.08);
+        }
+
+        .content-item.active {
+            background: rgba(0,51,102,0.12);
+            border-left-color: var(--primary-blue);
+        }
+
+        .content-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .content-info {
+            flex-grow: 1;
+        }
+
+        .content-title {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .content-duration {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .check-icon {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #28a745;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #28a745;
+            font-size: 0.75rem;
+        }
+
+        /* Content Area */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            background: var(--white);
+            overflow-y: auto;
+        }
+
+        .video-container {
+            background: #000;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+        }
+
+        .pdf-viewer {
+            width: 100%;
+            height: 600px;
+            border: none;
+        }
+
+        .content-placeholder {
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-light);
+            color: var(--text-light);
+        }
+
+        .content-details {
+            padding: 2rem;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+        }
+
+        .complete-btn {
+            padding: 0.75rem 1.5rem;
+            background: #28a745;
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .complete-btn:hover {
+            background: #218838;
+        }
+
+        .complete-btn.completed {
+            background: #6c757d;
+            cursor: default;
+        }
+
+        .content-description {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .navigation-btns {
+            display: flex;
+            gap: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 0.75rem;
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #002244;
+        }
+
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 1100;
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 968px) {
+            .top-header {
+                padding: 0.75rem 1rem;
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: flex-start;
+            }
+
+            .course-title-header {
+                font-size: 1.1rem;
+                padding-left: 3rem;
+            }
+
+            .header-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                padding-left: 3rem;
+            }
+
+            .header-actions a {
+                margin-left: 0;
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .learning-layout {
+                grid-template-columns: 1fr;
+                height: calc(100vh - 100px);
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 280px;
+                height: 100vh;
+                z-index: 1050;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .sidebar-header {
+                padding: 1rem;
+            }
+
+            .sidebar-header h3 {
+                font-size: 1rem;
+            }
+
+            .subject-header {
+                padding: 0.75rem 1rem;
+            }
+
+            .subject-title {
+                font-size: 0.9rem;
+            }
+
+            .content-item {
+                padding: 0.6rem 1rem 0.6rem 2rem;
+            }
+
+            .content-title {
+                font-size: 0.85rem;
+            }
+
+            .video-container {
+                aspect-ratio: 16/9;
+                width: 100%;
+            }
+
+            .pdf-viewer {
+                height: 400px;
+            }
+
+            .content-details {
+                padding: 1rem;
+            }
+
+            .content-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+
+            .content-header h2 {
+                font-size: 1.3rem;
+            }
+
+            .complete-btn {
+                width: 100%;
+                padding: 0.75rem;
+            }
+
+            .navigation-btns {
+                flex-direction: column;
+            }
+
+            .nav-btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .course-title-header {
+                font-size: 1rem;
+            }
+
+            .sidebar {
+                width: 260px;
+            }
+
+            .content-header h2 {
+                font-size: 1.2rem;
+            }
+
+            .video-container {
+                aspect-ratio: 16/9;
+            }
+
+            .pdf-viewer {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" onclick="toggleSidebar()">☰</button>
+
+    <!-- Top Header -->
+    <div class="top-header">
+        <h1 class="course-title-header">{{ course.name }}</h1>
+        <div class="header-actions">
+            <a href="/student/dashboard">← Back to Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <!-- Learning Layout -->
+    <div class="learning-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3 style="font-size: 1.1rem; color: var(--primary-blue); margin-bottom: 0.5rem;">Course Progress</h3>
+                <div class="overall-progress">
+                    <div class="progress-label">
+                        <span>Overall Completion</span>
+                        <span id="overallProgress">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="overallProgressBar" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subjects-list">
+                {% for subject in subjects %}
+                {% set outer_loop = loop %}
+                <div class="subject-item {% if loop.first %}active{% endif %}">
+                    <div class="subject-header" onclick="toggleSubject(this)">
+                        <span class="subject-title">{{ subject.name }}</span>
+                        <span class="subject-toggle">▼</span>
+                    </div>
+                    <div class="subject-content">
+                        <div class="content-list">
+                            {% for content in subject.contents %}
+                            <div class="content-item {% if loop.first and outer_loop.first %}active{% endif %}"
+                                 data-content-id="{{ content.id }}"
+                                 data-type="{{ content.content_type }}"
+                                 data-url="{{ content.content_url }}"
+                                 data-title="{{ content.title }}"
+                                 onclick="loadContent(this)">
+                                <div class="content-icon">
+                                    {% if content.content_type == 'video' %}
+                                    ▶️
+                                    {% elif content.content_type == 'pdf' %}
+                                    📄
+                                    {% else %}
+                                    📝
+                                    {% endif %}
+                                </div>
+                                <div class="content-info">
+                                    <div class="content-title">{{ content.title }}</div>
+                                    {% if content.duration %}
+                                    <div class="content-duration">{{ (content.duration // 60)|int }} min</div>
+                                    {% endif %}
+                                </div>
+                                {% if progress_data.get(content.id) and progress_data.get(content.id).is_completed %}
+                                <div class="check-icon">✓</div>
+                                {% endif %}
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="content-area">
+            <div id="contentViewer">
+                <!-- Content will be loaded here -->
+                <div class="content-placeholder">
+                    <p>Select a lesson from the sidebar to start learning</p>
+                </div>
+            </div>
+
+            <div class="content-details" id="contentDetails" style="display: none;">
+                <div class="content-header">
+                    <h2 id="contentTitle">Lesson Title</h2>
+                    <button id="completeBtn" class="complete-btn" onclick="markAsComplete()">
+                        Mark as Complete
+                    </button>
+                </div>
+
+                <div class="content-description" id="contentDescription">
+                    <!-- Description will be loaded here -->
+                </div>
+
+                <div class="navigation-btns">
+                    <button class="nav-btn" id="prevBtn" onclick="previousContent()" disabled>
+                        ← Previous
+                    </button>
+                    <button class="nav-btn" id="nextBtn" onclick="nextContent()" disabled>
+                        Next →
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let currentContentId = null;
+        let allContents = [];
+
+        // Collect all content items
+        document.querySelectorAll('.content-item').forEach((item, index) => {
+            allContents.push({
+                element: item,
+                id: item.dataset.contentId,
+                index: index
+            });
+        });
+
+        // Toggle subject accordion
+        function toggleSubject(header) {
+            const item = header.parentElement;
+            const wasActive = item.classList.contains('active');
+
+            // Close all subjects
+            document.querySelectorAll('.subject-item').forEach(s => s.classList.remove('active'));
+
+            // Open clicked subject if it wasn't active
+            if (!wasActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Load content
+        function loadContent(element) {
+            // Remove active class from all items
+            document.querySelectorAll('.content-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Add active class to clicked item
+            element.classList.add('active');
+
+            currentContentId = element.dataset.contentId;
+            const contentType = element.dataset.type;
+            const contentUrl = element.dataset.url;
+            const contentTitle = element.dataset.title;
+
+            // Update content viewer
+            const viewer = document.getElementById('contentViewer');
+            const details = document.getElementById('contentDetails');
+
+            if (contentType === 'video') {
+                // Extract YouTube video ID
+                const videoId = extractYouTubeId(contentUrl);
+                viewer.innerHTML = `
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/${videoId}"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                `;
+            } else if (contentType === 'pdf') {
+                viewer.innerHTML = `
+                    <iframe class="pdf-viewer" src="${contentUrl}"></iframe>
+                `;
+            } else {
+                viewer.innerHTML = `
+                    <div class="content-placeholder">
+                        <div style="max-width: 800px; padding: 2rem;">
+                            <h2 style="font-family: 'Playfair Display', serif; color: var(--primary-blue); margin-bottom: 1rem;">${contentTitle}</h2>
+                            <p style="color: var(--text-light); line-height: 1.8;">${contentUrl}</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Update details
+            document.getElementById('contentTitle').textContent = contentTitle;
+            details.style.display = 'block';
+
+            // Update complete button state
+            const completeBtn = document.getElementById('completeBtn');
+            const isCompleted = element.querySelector('.check-icon');
+            if (isCompleted) {
+                completeBtn.textContent = 'Completed ✓';
+                completeBtn.classList.add('completed');
+                completeBtn.disabled = true;
+            } else {
+                completeBtn.textContent = 'Mark as Complete';
+                completeBtn.classList.remove('completed');
+                completeBtn.disabled = false;
+            }
+
+            // Update navigation buttons
+            updateNavigationButtons();
+        }
+
+        // Extract YouTube video ID from URL
+        function extractYouTubeId(url) {
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[2].length === 11) ? match[2] : url;
+        }
+
+        // Mark as complete
+        async function markAsComplete() {
+            if (!currentContentId) return;
+
+            try {
+                const response = await fetch('/api/progress', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        enrollment_id: {{ enrollment.id }},
+                        content_id: currentContentId,
+                        is_completed: true
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+
+                    // Add checkmark to current item
+                    const currentItem = document.querySelector(`.content-item[data-content-id="${currentContentId}"]`);
+                    if (!currentItem.querySelector('.check-icon')) {
+                        currentItem.innerHTML += '<div class="check-icon">✓</div>';
+                    }
+
+                    // Update button
+                    const btn = document.getElementById('completeBtn');
+                    btn.textContent = 'Completed ✓';
+                    btn.classList.add('completed');
+
+                    // Update overall progress
+                    if (data.progress_percentage !== undefined) {
+                        document.getElementById('overallProgress').textContent = data.progress_percentage + '%';
+                        document.getElementById('overallProgressBar').style.width = data.progress_percentage + '%';
+                    }
+
+                    // Auto-advance to next content
+                    setTimeout(() => {
+                        nextContent();
+                    }, 1000);
+                }
+            } catch (error) {
+                console.error('Error marking as complete:', error);
+            }
+        }
+
+        // Navigation
+        function updateNavigationButtons() {
+            const currentIndex = allContents.findIndex(c => c.id === currentContentId);
+
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            prevBtn.disabled = currentIndex <= 0;
+            nextBtn.disabled = currentIndex >= allContents.length - 1;
+        }
+
+        function previousContent() {
+            const currentIndex = allContents.findIndex(c => c.id === currentContentId);
+            if (currentIndex > 0) {
+                allContents[currentIndex - 1].element.click();
+            }
+        }
+
+        function nextContent() {
+            const currentIndex = allContents.findIndex(c => c.id === currentContentId);
+            if (currentIndex < allContents.length - 1) {
+                allContents[currentIndex + 1].element.click();
+            }
+        }
+
+        // Initialize overall progress display
+        const initialProgress = {{ enrollment.progress or 0 }};
+        document.getElementById('overallProgress').textContent = initialProgress + '%';
+        document.getElementById('overallProgressBar').style.width = initialProgress + '%';
+
+        // Load first content on page load
+        if (allContents.length > 0) {
+            allContents[0].element.click();
+        }
+
+        // Mobile sidebar toggle
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('active');
+        }
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+
+            if (window.innerWidth <= 968 &&
+                !sidebar.contains(event.target) &&
+                !toggle.contains(event.target) &&
+                sidebar.classList.contains('active')) {
+                sidebar.classList.remove('active');
+            }
+        });
+
+        // Close sidebar when clicking on a content item on mobile
+        document.querySelectorAll('.content-item').forEach(item => {
+            item.addEventListener('click', function() {
+                if (window.innerWidth <= 968) {
+                    const sidebar = document.getElementById('sidebar');
+                    sidebar.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ course.name }} - Excellence Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --accent-yellow: #FFD700;
+            --text-dark: #1a1a2e;
+            --text-light: #666;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --footer-dark: #1a1a2e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            padding: 0.75rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 55px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        /* Main Navigation */
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 1rem 1.25rem;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-blue);
+            background: rgba(0,51,102,0.05);
+            border-bottom: 3px solid var(--primary-blue);
+        }
+
+        .nav-link svg {
+            transition: transform 0.3s;
+        }
+
+        .nav-item:hover .nav-link svg {
+            transform: rotate(180deg);
+        }
+
+        /* Mega Menu for Courses */
+        .mega-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            min-width: 600px;
+            background: var(--white);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            border-radius: 12px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .nav-item:hover .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .mega-menu-header {
+            background: linear-gradient(135deg, var(--primary-blue), #002244);
+            padding: 1.25rem 1.5rem;
+            color: white;
+        }
+
+        .mega-menu-header h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .mega-menu-header p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .mega-menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            padding: 1rem;
+            gap: 0.5rem;
+        }
+
+        .mega-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            text-decoration: none;
+            color: var(--text-dark);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .mega-menu-item:hover {
+            background: linear-gradient(135deg, rgba(0,51,102,0.08), rgba(245,166,35,0.08));
+            transform: translateX(5px);
+        }
+
+        .mega-menu-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary-blue), #004488);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .mega-menu-item:hover .mega-menu-icon {
+            background: linear-gradient(135deg, #F5A623, #e6951f);
+            transform: scale(1.1);
+        }
+
+        .mega-menu-content h5 {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+            color: var(--primary-blue);
+        }
+
+        .mega-menu-content p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+
+        .mega-menu-footer {
+            background: var(--bg-light);
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eee;
+        }
+
+        .mega-menu-footer a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .mega-menu-footer a:hover {
+            color: #F5A623;
+            gap: 0.75rem;
+        }
+
+        /* Nav Right */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-right a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 0.6rem 1rem;
+            transition: all 0.3s;
+            border-radius: 4px;
+        }
+
+        .nav-right a:hover {
+            color: var(--primary-blue);
+            background: rgba(0,51,102,0.05);
+        }
+
+        .login-btn {
+            background: var(--primary-blue) !important;
+            color: var(--white) !important;
+            padding: 0.6rem 1.25rem !important;
+        }
+
+        .login-btn:hover {
+            background: #002244 !important;
+        }
+
+        /* User Profile Dropdown */
+        .user-menu {
+            position: relative;
+        }
+
+        .user-avatar-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .user-avatar-btn:hover {
+            background: rgba(0,51,102,0.05);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .user-name {
+            font-weight: 500;
+            color: var(--text-dark);
+            max-width: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            min-width: 200px;
+            background: var(--white);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            border-top: 3px solid var(--primary-blue);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1001;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .user-menu:hover .user-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .user-dropdown-header {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+
+        .user-dropdown-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .user-dropdown-email {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .user-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.85rem 1rem;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .user-dropdown a:hover {
+            background: var(--bg-light);
+            color: var(--primary-blue);
+        }
+
+        .user-dropdown a svg {
+            width: 18px;
+            height: 18px;
+            opacity: 0.7;
+        }
+
+        .user-dropdown .logout-link {
+            border-top: 1px solid #eee;
+            color: #dc3545;
+        }
+
+        .user-dropdown .logout-link:hover {
+            background: #fff5f5;
+            color: #dc3545;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.75rem;
+            cursor: pointer;
+            color: var(--primary-blue);
+            padding: 0.5rem;
+            z-index: 1001;
+        }
+
+        .mobile-menu-btn:hover {
+            color: var(--accent-yellow);
+        }
+
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            max-width: 85%;
+            height: 100%;
+            background: var(--white);
+            z-index: 1200;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.15);
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary-blue), #002244);
+            color: white;
+        }
+
+        .mobile-nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .mobile-nav-close {
+            background: none;
+            border: none;
+            font-size: 1.75rem;
+            color: white;
+            cursor: pointer;
+            padding: 0.25rem;
+        }
+
+        .mobile-nav-links {
+            padding: 1rem 0;
+        }
+
+        .mobile-nav-links a {
+            display: block;
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s;
+        }
+
+        .mobile-nav-links a:hover {
+            background: var(--bg-light);
+            color: var(--primary-blue);
+            padding-left: 2rem;
+        }
+
+        .mobile-nav-links a svg {
+            margin-right: 0.75rem;
+            vertical-align: middle;
+        }
+
+        .mobile-nav-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #eee;
+            margin-top: auto;
+        }
+
+        .mobile-login-btn {
+            display: block;
+            width: 100%;
+            padding: 0.875rem 1.5rem;
+            background: var(--primary-blue);
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .mobile-login-btn:hover {
+            background: #002244;
+        }
+
+        .mobile-user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            background: var(--bg-light);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .mobile-user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-blue);
+        }
+
+        .mobile-user-details h4 {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            margin-bottom: 0.2rem;
+        }
+
+        .mobile-user-details span {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        @media (max-width: 1200px) {
+            .main-nav {
+                display: none;
+            }
+
+            .nav-right {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        /* Course Hero */
+        .course-hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #004080 100%);
+            color: var(--white);
+            padding: 3rem 2rem;
+        }
+
+        .course-hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .course-info h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .course-category-badge {
+            display: inline-block;
+            background: var(--accent-yellow);
+            color: var(--primary-blue);
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .course-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .course-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .course-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .course-thumbnail-wrapper {
+            position: relative;
+        }
+
+        .course-thumbnail {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Pricing Card */
+        .pricing-card {
+            position: absolute;
+            bottom: -30px;
+            right: 20px;
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            min-width: 280px;
+        }
+
+        .pricing-card .price-display {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .original-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .display-price {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            text-decoration: line-through;
+        }
+
+        .pricing-card .enroll-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .pricing-card .enroll-btn:hover {
+            background: #002244;
+            transform: scale(1.02);
+        }
+
+        /* Course Content */
+        .course-content-section {
+            max-width: 1200px;
+            margin: 5rem auto 3rem;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.25rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .curriculum-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .curriculum-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .curriculum-stat-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #004488 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1rem;
+        }
+
+        .subjects-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .subject-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border: 1px solid #eef2f6;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .subject-card:hover {
+            box-shadow: 0 8px 28px rgba(0,51,102,0.15);
+            transform: translateY(-4px);
+        }
+
+        .subject-header {
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #004488 100%);
+            transition: all 0.3s;
+        }
+
+        .subject-card.active .subject-header {
+            background: linear-gradient(135deg, #002855 0%, #001a3a 100%);
+        }
+
+        .subject-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .subject-number {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.2);
+            color: var(--white);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .subject-card.active .subject-number {
+            background: var(--accent-yellow);
+            color: var(--primary-blue);
+        }
+
+        .subject-title-wrap h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            color: var(--white);
+            margin: 0 0 0.15rem 0;
+            font-weight: 600;
+        }
+
+        .subject-card.active .subject-title-wrap h3 {
+            color: var(--white);
+        }
+
+        .subject-meta {
+            display: flex;
+            gap: 0.75rem;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .subject-card.active .subject-meta {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .subject-toggle {
+            width: 28px;
+            height: 28px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: all 0.3s;
+            font-size: 0.8rem;
+        }
+
+        .subject-card.active .subject-toggle {
+            background: var(--accent-yellow);
+            color: var(--primary-blue);
+            transform: rotate(180deg);
+        }
+
+        .subject-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: #f8fafc;
+        }
+
+        .subject-card.active .subject-content {
+            max-height: 2000px;
+        }
+
+        .subject-description {
+            padding: 0.75rem 1rem;
+            color: var(--text-light);
+            background: #fff;
+            border-bottom: 1px solid #eef2f6;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .content-list {
+            padding: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .content-item {
+            padding: 0.6rem 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--white);
+            border-radius: 8px;
+            transition: all 0.2s;
+            border: 1px solid #eef2f6;
+        }
+
+        .content-item:hover {
+            background: #fff;
+            border-color: var(--primary-blue);
+            box-shadow: 0 2px 8px rgba(0,51,102,0.1);
+        }
+
+        .content-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .content-icon.video {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+            color: white;
+        }
+
+        .content-icon.pdf {
+            background: linear-gradient(135deg, #4dabf7 0%, #339af0 100%);
+            color: white;
+        }
+
+        .content-icon.text {
+            background: linear-gradient(135deg, #51cf66 0%, #40c057 100%);
+            color: white;
+        }
+
+        .content-info {
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        .content-title {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.85rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .content-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.7rem;
+            color: var(--text-light);
+            margin-top: 0.1rem;
+        }
+
+        .content-type-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.15rem;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .content-type-badge.video {
+            background: #fff0f0;
+            color: #e03131;
+        }
+
+        .content-type-badge.pdf {
+            background: #e7f5ff;
+            color: #1971c2;
+        }
+
+        .content-type-badge.text {
+            background: #ebfbee;
+            color: #2f9e44;
+        }
+
+        .content-lock {
+            color: #adb5bd;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .empty-content {
+            padding: 1.5rem;
+            text-align: center;
+            color: var(--text-light);
+            background: #fff;
+            margin: 0.5rem;
+            border-radius: 8px;
+        }
+
+        .empty-content-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.35rem;
+            opacity: 0.5;
+        }
+
+        /* Payment Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-blue);
+            margin: 0;
+        }
+
+        .modal-close {
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-light);
+            background: none;
+            border: none;
+        }
+
+        .price-breakdown {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+        }
+
+        .price-row.total {
+            border-top: 2px solid var(--primary-blue);
+            margin-top: 0.5rem;
+            padding-top: 1rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary-blue);
+        }
+
+        .payment-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-btn:hover {
+            background: #002244;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--footer-dark);
+            color: var(--white);
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .footer-content p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        @media (max-width: 968px) {
+            .course-hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card {
+                position: static;
+                margin-top: 2rem;
+            }
+
+            .course-info h1 {
+                font-size: 2rem;
+            }
+
+            .course-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .course-content-section {
+                margin: 3rem auto 2rem;
+                padding: 0 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.75rem;
+            }
+            
+            .curriculum-stats {
+                gap: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0 1rem;
+            }
+            
+            .main-nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-right {
+                display: none;
+            }
+            
+            .course-hero {
+                padding: 2rem 1rem;
+            }
+            
+            .course-info h1 {
+                font-size: 1.5rem;
+            }
+            
+            .course-description {
+                font-size: 1rem;
+            }
+            
+            .course-thumbnail {
+                height: 250px;
+            }
+            
+            .pricing-card {
+                min-width: auto;
+                width: 100%;
+            }
+            
+            .subjects-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .subject-header {
+                padding: 0.85rem 1rem;
+            }
+            
+            .subject-number {
+                width: 32px;
+                height: 32px;
+                font-size: 0.9rem;
+            }
+            
+            .subject-title-wrap h3 {
+                font-size: 0.95rem;
+            }
+            
+            .content-item {
+                padding: 0.5rem 0.6rem;
+            }
+            
+            .content-icon {
+                width: 28px;
+                height: 28px;
+                font-size: 0.75rem;
+            }
+            
+            .content-title {
+                font-size: 0.8rem;
+            }
+            
+            .modal-content {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+            
+            footer {
+                margin-top: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .course-hero {
+                padding: 1.5rem 1rem;
+            }
+            
+            .course-info h1 {
+                font-size: 1.35rem;
+            }
+            
+            .course-category-badge {
+                font-size: 0.75rem;
+                padding: 0.3rem 0.75rem;
+            }
+            
+            .course-thumbnail {
+                height: 200px;
+            }
+            
+            .original-price {
+                font-size: 1.5rem;
+            }
+            
+            .section-header {
+                margin-bottom: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.35rem;
+            }
+            
+            .curriculum-stats {
+                gap: 1rem;
+            }
+            
+            .curriculum-stat {
+                font-size: 0.8rem;
+            }
+            
+            .curriculum-stat-icon {
+                width: 28px;
+                height: 28px;
+                font-size: 0.8rem;
+            }
+            
+            .subject-header {
+                padding: 0.75rem 0.85rem;
+            }
+            
+            .subject-header-left {
+                gap: 0.5rem;
+            }
+            
+            .subject-number {
+                width: 28px;
+                height: 28px;
+                font-size: 0.8rem;
+            }
+            
+            .subject-title-wrap h3 {
+                font-size: 0.9rem;
+            }
+            
+            .subject-meta {
+                font-size: 0.7rem;
+            }
+            
+            .content-list {
+                padding: 0.35rem;
+                gap: 0.25rem;
+            }
+            
+            .content-item {
+                padding: 0.45rem 0.5rem;
+                gap: 0.5rem;
+            }
+            
+            .content-icon {
+                width: 26px;
+                height: 26px;
+                font-size: 0.7rem;
+            }
+            
+            .content-title {
+                font-size: 0.75rem;
+            }
+            
+            .content-type-badge {
+                font-size: 0.55rem;
+                padding: 0.1rem 0.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo">
+                <img src="https://i.ibb.co/wZdSRvms/KUTTY-LOGO.png" alt="Excellence Academy Logo">
+            </a>
+
+            <nav class="main-nav">
+                <div class="nav-item">
+                    <a href="/courses" class="nav-link active">
+                        Courses
+                        <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/>
+                        </svg>
+                    </a>
+                    <div class="mega-menu">
+                        <div class="mega-menu-header">
+                            <h4>Explore Our Courses</h4>
+                            <p>Comprehensive coaching for competitive exams</p>
+                        </div>
+                        <div class="mega-menu-grid">
+                            <a href="/courses?category=TET" class="mega-menu-item">
+                                <div class="mega-menu-icon">📚</div>
+                                <div class="mega-menu-content">
+                                    <h5>TET Coaching</h5>
+                                    <p>Teacher Eligibility Test preparation</p>
+                                </div>
+                            </a>
+                            <a href="/courses?category=DSC" class="mega-menu-item">
+                                <div class="mega-menu-icon">🎓</div>
+                                <div class="mega-menu-content">
+                                    <h5>DSC Coaching</h5>
+                                    <p>District Selection Committee exams</p>
+                                </div>
+                            </a>
+                            <a href="/courses?category=Banking" class="mega-menu-item">
+                                <div class="mega-menu-icon">🏦</div>
+                                <div class="mega-menu-content">
+                                    <h5>Banking & SSC</h5>
+                                    <p>Bank PO, Clerk & SSC preparation</p>
+                                </div>
+                            </a>
+                            <a href="/courses?category=Railway" class="mega-menu-item">
+                                <div class="mega-menu-icon">🚂</div>
+                                <div class="mega-menu-content">
+                                    <h5>Railway Exams</h5>
+                                    <p>RRB, NTPC & Group D coaching</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="mega-menu-footer">
+                            <a href="/courses">
+                                View All Courses
+                                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
+                                </svg>
+                            </a>
+                            <span style="color: var(--text-light); font-size: 0.85rem;">50+ Courses Available</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="/exams" class="nav-link">Exams</a>
+                </div>
+                <div class="nav-item">
+                    <a href="/announcements" class="nav-link">Announcements</a>
+                </div>
+                <div class="nav-item">
+                    <a href="/about" class="nav-link">About</a>
+                </div>
+                <div class="nav-item">
+                    <a href="/blogs" class="nav-link">Success Stories</a>
+                </div>
+                <div class="nav-item">
+                    <a href="/contact" class="nav-link">Contact</a>
+                </div>
+            </nav>
+
+            <div class="nav-right">
+                {% if session.get('user_id') %}
+                <div class="user-menu">
+                    <button class="user-avatar-btn">
+                        <div class="user-avatar">{{ current_user.name[0].upper() if current_user else 'U' }}</div>
+                        <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/>
+                        </svg>
+                    </button>
+                    <div class="user-dropdown">
+                        <a href="/student/dashboard">My Dashboard</a>
+                        <a href="/profile/settings">Profile Settings</a>
+                        <a href="/auth/logout" class="logout-link">Logout</a>
+                    </div>
+                </div>
+                {% else %}
+                <a href="/login" class="login-btn">Login / Register</a>
+                {% endif %}
+            </div>
+            
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav-overlay" onclick="toggleMobileMenu()"></div>
+    <nav class="mobile-nav">
+        <div class="mobile-nav-header">
+            <span class="mobile-nav-logo">Kutty Study Circle</span>
+            <button class="mobile-nav-close" onclick="toggleMobileMenu()">✕</button>
+        </div>
+
+        <div class="mobile-nav-links">
+            <a href="/courses">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811V2.828zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492V2.687zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783z"/>
+                </svg>
+                Courses
+            </a>
+            <a href="/exams">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M5.5 2A3.5 3.5 0 0 0 2 5.5v5A3.5 3.5 0 0 0 5.5 14h5a3.5 3.5 0 0 0 3.5-3.5V8a.5.5 0 0 1 1 0v2.5a4.5 4.5 0 0 1-4.5 4.5h-5A4.5 4.5 0 0 1 1 10.5v-5A4.5 4.5 0 0 1 5.5 1H8a.5.5 0 0 1 0 1H5.5z"/>
+                    <path d="M16 3a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                </svg>
+                Exams
+            </a>
+            <a href="/announcements">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2zM8 1.918l-.797.161A4.002 4.002 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4.002 4.002 0 0 0-3.203-3.92L8 1.917z"/>
+                </svg>
+                Announcements
+            </a>
+            <a href="/profile">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                    <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
+                </svg>
+                About
+            </a>
+            <a href="/profile/settings">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                    <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+                </svg>
+                Profile
+            </a>
+            <a href="/blogs">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M2.866 14.85c-.078.444.36.791.746.593l4.39-2.256 4.389 2.256c.386.198.824-.149.746-.592l-.83-4.73 3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696L8.465.792a.513.513 0 0 0-.927 0L5.354 5.12l-4.898.696c-.441.062-.612.636-.283.95l3.523 3.356-.83 4.73zm4.905-2.767-3.686 1.894.694-3.957a.565.565 0 0 0-.163-.505L1.71 6.745l4.052-.576a.525.525 0 0 0 .393-.288L8 2.223l1.847 3.658a.525.525 0 0 0 .393.288l4.052.575-2.906 2.77a.565.565 0 0 0-.163.506l.694 3.957-3.686-1.894a.503.503 0 0 0-.461 0z"/>
+                </svg>
+                Success Stories
+            </a>
+            <a href="/contact">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555ZM0 4.697v7.104l5.803-3.558L0 4.697ZM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-1.239-.757Zm3.436-.586L16 11.801V4.697l-5.803 3.546Z"/>
+                </svg>
+                Contact
+            </a>
+        </div>
+
+        <div class="mobile-nav-footer">
+            {% if session.get('user_id') %}
+            <div class="mobile-user-info">
+                <div class="user-avatar">{{ current_user.name[0].upper() if current_user else 'U' }}</div>
+                <div class="mobile-user-details">
+                    <h4>{{ current_user.name if current_user else 'User' }}</h4>
+                    <span>{{ current_user.email if current_user else '' }}</span>
+                </div>
+            </div>
+            <a href="/auth/logout" class="mobile-login-btn" style="background: #dc3545;">Logout</a>
+            {% else %}
+            <a href="/login" class="mobile-login-btn">Login / Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Course Hero -->
+    <section class="course-hero">
+        <div class="course-hero-content">
+            <div class="course-info">
+                <span class="course-category-badge">{{ course.sub_category or course.category }}</span>
+                <h1>{{ course.name }}</h1>
+                <p class="course-description">{{ course.description }}</p>
+
+                <div class="course-stats">
+                    <div class="course-stat">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M8.5 1a.5.5 0 0 1 .5.5v5.793l2.146-2.147a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 1 1 .708-.708L8 7.293V1.5a.5.5 0 0 1 .5-.5z"/>
+                        </svg>
+                        {{ subjects|length }} Subjects
+                    </div>
+                    <div class="course-stat">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                        </svg>
+                        Self-paced Learning
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-thumbnail-wrapper">
+                <img src="{{ course.thumbnail_url or 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&h=400&fit=crop' }}"
+                     alt="{{ course.name }}"
+                     class="course-thumbnail">
+
+                {% if not is_enrolled %}
+                <div class="pricing-card">
+                    <div class="price-display">
+                        <span class="original-price">₹{{ course.original_price }}</span>
+                        {% if course.display_price > course.original_price %}
+                        <span class="display-price">₹{{ course.display_price }}</span>
+                        {% endif %}
+                    </div>
+                    <button onclick="openPaymentModal()" class="enroll-btn">Enroll Now</button>
+                </div>
+                {% else %}
+                <div class="pricing-card">
+                    <a href="/student/course/{{ course.id }}" class="enroll-btn" style="display:block; text-decoration:none; text-align:center;">Start Learning</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Content -->
+    <section class="course-content-section">
+        <div class="section-header">
+            <h2 class="section-title">Course Curriculum</h2>
+            <p class="section-subtitle">Everything you need to master this subject</p>
+            <div class="curriculum-stats">
+                <div class="curriculum-stat">
+                    <span class="curriculum-stat-icon">📚</span>
+                    <span>{{ subjects|length }} Modules</span>
+                </div>
+                <div class="curriculum-stat">
+                    <span class="curriculum-stat-icon">📹</span>
+                    <span>{% set total_lessons = namespace(count=0) %}{% for s in subjects %}{% set total_lessons.count = total_lessons.count + (s.contents|length if s.contents else 0) %}{% endfor %}{{ total_lessons.count }} Lessons</span>
+                </div>
+                <div class="curriculum-stat">
+                    <span class="curriculum-stat-icon">⏱️</span>
+                    <span>Self-paced</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="subjects-list">
+            {% for subject in subjects %}
+            <div class="subject-card">
+                <div class="subject-header" onclick="toggleSubject(this)">
+                    <div class="subject-header-left">
+                        <div class="subject-number">{{ loop.index }}</div>
+                        <div class="subject-title-wrap">
+                            <h3>{{ subject.name }}</h3>
+                            <div class="subject-meta">
+                                <span>{{ subject.contents|length if subject.contents else 0 }} lessons</span>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="subject-toggle">▼</span>
+                </div>
+                <div class="subject-content">
+                    {% if subject.description %}
+                    <div class="subject-description">
+                        {{ subject.description }}
+                    </div>
+                    {% endif %}
+
+                    {% if subject.contents %}
+                    <div class="content-list">
+                        {% for content in subject.contents %}
+                        <div class="content-item">
+                            <div class="content-icon {{ content.content_type }}">
+                                {% if content.content_type == 'video' %}
+                                ▶
+                                {% elif content.content_type == 'pdf' %}
+                                📄
+                                {% else %}
+                                📝
+                                {% endif %}
+                            </div>
+                            <div class="content-info">
+                                <div class="content-title">{{ content.title }}</div>
+                                <div class="content-meta">
+                                    <span class="content-type-badge {{ content.content_type }}">{{ content.content_type.upper() }}</span>
+                                    {% if content.duration %}
+                                    <span>{{ (content.duration // 60)|int }} min</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% if not is_enrolled %}
+                            <span class="content-lock">🔒</span>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="empty-content">
+                        <div class="empty-content-icon">📂</div>
+                        <p>Content coming soon</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Complete Your Enrollment</h2>
+                <button class="modal-close" onclick="closePaymentModal()">&times;</button>
+            </div>
+
+            <div class="price-breakdown">
+                <h3 style="margin-bottom: 1rem;">{{ course.name }}</h3>
+                <div class="price-row">
+                    <span>Course Price:</span>
+                    <span>₹{{ course.original_price }}</span>
+                </div>
+                <div class="price-row">
+                    <span>Processing Fee (2%):</span>
+                    <span id="processingFee">₹0</span>
+                </div>
+                <div class="price-row">
+                    <span>GST (18%):</span>
+                    <span id="gstAmount">₹0</span>
+                </div>
+                <div class="price-row total">
+                    <span>Total Amount:</span>
+                    <span id="totalAmount">₹{{ course.original_price }}</span>
+                </div>
+            </div>
+
+            <button onclick="processPayment()" class="payment-btn">
+                Proceed to Payment
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>© 2024 Excellence Academy. All rights reserved. | 14 Years of Shaping Futures</p>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle subject accordion
+        function toggleSubject(header) {
+            const card = header.parentElement;
+            card.classList.toggle('active');
+        }
+
+        // Calculate price breakdown
+        function calculatePriceBreakdown() {
+            const originalPrice = {{ course.original_price }};
+            const processingFee = originalPrice * 0.02; // 2%
+            const subtotal = originalPrice + processingFee;
+            const gst = subtotal * 0.18; // 18%
+            const total = subtotal + gst;
+
+            document.getElementById('processingFee').textContent = '₹' + processingFee.toFixed(2);
+            document.getElementById('gstAmount').textContent = '₹' + gst.toFixed(2);
+            document.getElementById('totalAmount').textContent = '₹' + total.toFixed(2);
+
+            return { originalPrice, processingFee, gst, total };
+        }
+
+        // Open payment modal
+        function openPaymentModal() {
+            {% if not session.get('user_id') %}
+                window.location.href = '/login';
+                return;
+            {% endif %}
+
+            calculatePriceBreakdown();
+            document.getElementById('paymentModal').classList.add('active');
+        }
+
+        // Close payment modal
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.remove('active');
+        }
+
+        // Process payment
+        async function processPayment() {
+            const priceBreakdown = calculatePriceBreakdown();
+
+            // For now, simulate payment success
+            // In production, integrate Razorpay here
+            try {
+                const response = await fetch('/api/payment/verify', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        course_id: {{ course.id }},
+                        amount_paid: priceBreakdown.total,
+                        payment_id: 'test_payment_' + Date.now()
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alert('Enrollment successful! Redirecting to course...');
+                    window.location.href = '/student/course/{{ course.id }}';
+                } else {
+                    alert('Payment failed. Please try again.');
+                }
+            } catch (error) {
+                console.error('Payment error:', error);
+                alert('An error occurred. Please try again.');
+            }
+        }
+
+        // Close modal on outside click
+        document.getElementById('paymentModal').addEventListener('click', (e) => {
+            if (e.target.id === 'paymentModal') {
+                closePaymentModal();
+            }
+        });
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const mobileNav = document.querySelector('.mobile-nav');
+            const mobileOverlay = document.querySelector('.mobile-nav-overlay');
+
+            mobileNav.classList.toggle('active');
+            mobileOverlay.classList.toggle('active');
+
+            if (mobileNav.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Close mobile menu on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const mobileNav = document.querySelector('.mobile-nav');
+                if (mobileNav.classList.contains('active')) {
+                    toggleMobileMenu();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

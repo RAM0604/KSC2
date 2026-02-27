@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Result - {{ exam.title }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --accent-gold: #FFD700;
+            --bg-light: #f8f9fa;
+            --text-light: #666;
+            --white: #ffffff;
+            --success: #28a745;
+            --danger: #dc3545;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: var(--bg-light);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .result-container {
+            max-width: 800px;
+            width: 100%;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            overflow: hidden;
+        }
+
+        .result-header {
+            background: linear-gradient(135deg, var(--primary-blue), #004080);
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .result-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .exam-title {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .result-status {
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .status-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .status-text {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .status-text.pass {
+            color: var(--success);
+        }
+
+        .status-text.fail {
+            color: var(--danger);
+        }
+
+        .status-message {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .score-card {
+            display: flex;
+            justify-content: center;
+            padding: 2rem;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .score-circle.pass {
+            background: linear-gradient(135deg, #28a745, #34d058);
+            color: var(--white);
+        }
+
+        .score-circle.fail {
+            background: linear-gradient(135deg, #dc3545, #f66);
+            color: var(--white);
+        }
+
+        .score-percentage {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .score-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .detail-item {
+            text-align: center;
+        }
+
+        .detail-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.25rem;
+        }
+
+        .detail-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .breakdown-section {
+            padding: 2rem;
+        }
+
+        .breakdown-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .breakdown-card {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .breakdown-card.correct {
+            background: #e8f5e9;
+            border-left: 4px solid var(--success);
+        }
+
+        .breakdown-card.wrong {
+            background: #ffebee;
+            border-left: 4px solid var(--danger);
+        }
+
+        .breakdown-card.unanswered {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+        }
+
+        .breakdown-number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .breakdown-card.correct .breakdown-number {
+            color: var(--success);
+        }
+
+        .breakdown-card.wrong .breakdown-number {
+            color: var(--danger);
+        }
+
+        .breakdown-card.unanswered .breakdown-number {
+            color: #ff9800;
+        }
+
+        .breakdown-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .actions {
+            padding: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: var(--white);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        @media (max-width: 768px) {
+            .breakdown-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .score-circle {
+                width: 150px;
+                height: 150px;
+            }
+
+            .score-percentage {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="result-container">
+        <!-- Header -->
+        <div class="result-header">
+            <h1>Exam Result</h1>
+            <p class="exam-title">{{ exam.title }}</p>
+        </div>
+
+        <!-- Status -->
+        <div class="result-status">
+            {% if result.passed %}
+            <div class="status-icon">🎉</div>
+            <div class="status-text pass">Congratulations!</div>
+            <p class="status-message">You have passed the exam</p>
+            {% else %}
+            <div class="status-icon">📚</div>
+            <div class="status-text fail">Keep Learning!</div>
+            <p class="status-message">Don't give up. Practice more and try again.</p>
+            {% endif %}
+        </div>
+
+        <!-- Score Circle -->
+        <div class="score-card">
+            <div class="score-circle {% if result.passed %}pass{% else %}fail{% endif %}">
+                <div class="score-percentage">{{ result.percentage|round|int }}%</div>
+                <div class="score-label">Your Score</div>
+            </div>
+        </div>
+
+        <!-- Details Grid -->
+        <div class="details-grid">
+            <div class="detail-item">
+                <div class="detail-value">{{ result.score }}</div>
+                <div class="detail-label">Score Obtained</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-value">{{ result.total_marks }}</div>
+                <div class="detail-label">Total Marks</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-value">{{ exam.passing_percentage }}%</div>
+                <div class="detail-label">Passing Percentage</div>
+            </div>
+        </div>
+
+        <!-- Breakdown -->
+        <div class="breakdown-section">
+            <h3 class="breakdown-title">Answer Breakdown</h3>
+            <div class="breakdown-grid">
+                <div class="breakdown-card correct">
+                    <div class="breakdown-number">{{ result.correct_count }}</div>
+                    <div class="breakdown-label">Correct</div>
+                </div>
+                <div class="breakdown-card wrong">
+                    <div class="breakdown-number">{{ result.wrong_count }}</div>
+                    <div class="breakdown-label">Wrong</div>
+                </div>
+                <div class="breakdown-card unanswered">
+                    <div class="breakdown-number">{{ result.unanswered_count }}</div>
+                    <div class="breakdown-label">Unanswered</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Marking Scheme -->
+        {% if exam.negative_marks > 0 %}
+        <div style="padding: 0 2rem 2rem; text-align: center; color: var(--text-light);">
+            <p><strong>Marking Scheme:</strong> +{{ exam.marks_per_question }} for correct, -{{ exam.negative_marks }} for wrong</p>
+        </div>
+        {% endif %}
+
+        <!-- Actions -->
+        <div class="actions">
+            <a href="/student/dashboard" class="btn btn-primary">Back to Dashboard</a>
+            <a href="/student/exams" class="btn btn-secondary">View All Results</a>
+        </div>
+    </div>
+</body>
+</html>
